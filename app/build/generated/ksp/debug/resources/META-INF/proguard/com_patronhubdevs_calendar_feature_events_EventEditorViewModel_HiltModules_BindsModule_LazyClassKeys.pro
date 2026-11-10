@@ -1,0 +1,1 @@
+-keep,allowobfuscation,allowshrinking class com.patronhubdevs.calendar.feature.events.EventEditorViewModel

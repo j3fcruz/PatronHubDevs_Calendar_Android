@@ -1,0 +1,73 @@
+com.patronhubdevs.calendar.app-glance-appwidget-1.1.1-0 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\07ae76af4f5a64615614d4d2295d9c92\transformed\glance-appwidget-1.1.1\res
+com.patronhubdevs.calendar.app-foundation-layout-release-1 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\0fe49f453409d1198c7a2bdb9ff2eff9\transformed\foundation-layout-release\res
+com.patronhubdevs.calendar.app-tracing-1.2.0-2 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\119260ab3136cc00d409222ff642d0bf\transformed\tracing-1.2.0\res
+com.patronhubdevs.calendar.app-lifecycle-viewmodel-compose-release-3 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\13de7a5410a9933b939613e294ac1c22\transformed\lifecycle-viewmodel-compose-release\res
+com.patronhubdevs.calendar.app-ui-text-release-4 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\1ad805372a7f5ead9ee82944d2295019\transformed\ui-text-release\res
+com.patronhubdevs.calendar.app-activity-compose-1.10.1-5 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\221584d327edfd3f5aca687fb8241747\transformed\activity-compose-1.10.1\res
+com.patronhubdevs.calendar.app-emoji2-1.4.0-6 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\25ac453b7e6496eb57261bee58fa723f\transformed\emoji2-1.4.0\res
+com.patronhubdevs.calendar.app-ui-tooling-release-7 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\2936434722aec1d80b25116ca3804c49\transformed\ui-tooling-release\res
+com.patronhubdevs.calendar.app-runtime-release-8 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\333872c9f52f10cfb867b3ed7d9046de\transformed\runtime-release\res
+com.patronhubdevs.calendar.app-activity-1.10.1-9 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\3464faa4c291ceee1b8d714031c802b9\transformed\activity-1.10.1\res
+com.patronhubdevs.calendar.app-ui-unit-release-10 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\385d8899d03874516c5da74171f21051\transformed\ui-unit-release\res
+com.patronhubdevs.calendar.app-startup-runtime-1.1.1-11 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\39b67a07425ea527041184780f5a625d\transformed\startup-runtime-1.1.1\res
+com.patronhubdevs.calendar.app-activity-ktx-1.10.1-12 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\3a4d4fa05aa0b05df632a20e6b171a10\transformed\activity-ktx-1.10.1\res
+com.patronhubdevs.calendar.app-material-release-13 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\3c71129e6f1685d42934bd5cc17da42d\transformed\material-release\res
+com.patronhubdevs.calendar.app-hilt-navigation-compose-1.2.0-14 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\47708eecfad7b551ec2802557d05ea2a\transformed\hilt-navigation-compose-1.2.0\res
+com.patronhubdevs.calendar.app-runtime-saveable-release-15 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\4845af8b6a49ceda65e69e4e65af9803\transformed\runtime-saveable-release\res
+com.patronhubdevs.calendar.app-ui-tooling-data-release-16 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\497c7a2924f8f1437e72d621c207a9d7\transformed\ui-tooling-data-release\res
+com.patronhubdevs.calendar.app-material-ripple-release-17 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\4acd494a51c9045f42328f5def40a6b2\transformed\material-ripple-release\res
+com.patronhubdevs.calendar.app-navigation-compose-release-18 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\4dd2a76420b87cb68f030a19f4e231ac\transformed\navigation-compose-release\res
+com.patronhubdevs.calendar.app-core-1.16.0-19 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\52f67542e282927fc99f2398c0566365\transformed\core-1.16.0\res
+com.patronhubdevs.calendar.app-core-runtime-2.2.0-20 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\5a6b7a8a6adc702c4f4de9c64682c6a1\transformed\core-runtime-2.2.0\res
+com.patronhubdevs.calendar.app-ui-graphics-release-21 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\5dce0343ccc20dd030e30e5ba3e38a98\transformed\ui-graphics-release\res
+com.patronhubdevs.calendar.app-savedstate-ktx-1.3.0-22 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\6320587dda00d98aeff4950aea945889\transformed\savedstate-ktx-1.3.0\res
+com.patronhubdevs.calendar.app-graphics-path-1.0.1-23 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\69ac9f15361a7b0dabf592aa50d73ab6\transformed\graphics-path-1.0.1\res
+com.patronhubdevs.calendar.app-lifecycle-viewmodel-release-24 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\712a46c7d0dd77f317f6d7285a4885db\transformed\lifecycle-viewmodel-release\res
+com.patronhubdevs.calendar.app-ui-tooling-preview-release-25 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\7c3c32d616b946346620a2ce0ddcf005\transformed\ui-tooling-preview-release\res
+com.patronhubdevs.calendar.app-glance-material3-1.1.1-26 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\806172a0d556b9ee0f0d80822fe4f55e\transformed\glance-material3-1.1.1\res
+com.patronhubdevs.calendar.app-customview-poolingcontainer-1.0.0-27 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\820c0584849475da5af84615febebc07\transformed\customview-poolingcontainer-1.0.0\res
+com.patronhubdevs.calendar.app-lifecycle-livedata-core-ktx-2.9.0-28 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\82a4dfb8778282e2bc46e2754c95c5be\transformed\lifecycle-livedata-core-ktx-2.9.0\res
+com.patronhubdevs.calendar.app-savedstate-release-29 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\841b46890c77ba5fa157122803e8149f\transformed\savedstate-release\res
+com.patronhubdevs.calendar.app-navigation-common-release-30 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\9117124ee9063433cd7d4f284cb6c1c7\transformed\navigation-common-release\res
+com.patronhubdevs.calendar.app-sqlite-release-31 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\920a2de377150956cd756e9de1415caa\transformed\sqlite-release\res
+com.patronhubdevs.calendar.app-animation-release-32 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\95fd6758be19b47bc61ab47fd4ba2eea\transformed\animation-release\res
+com.patronhubdevs.calendar.app-fragment-1.5.1-33 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\9a29812686d6efd9b8391be7ad698b29\transformed\fragment-1.5.1\res
+com.patronhubdevs.calendar.app-lifecycle-livedata-core-2.9.0-34 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\9ed1babd9cb85d123ae070824618bb3a\transformed\lifecycle-livedata-core-2.9.0\res
+com.patronhubdevs.calendar.app-datastore-preferences-release-35 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\a1188bd9aba4a3467d9ce5d1952c4405\transformed\datastore-preferences-release\res
+com.patronhubdevs.calendar.app-core-remoteviews-1.1.0-36 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\a3ef56a18cae59808ebe736639fefc81\transformed\core-remoteviews-1.1.0\res
+com.patronhubdevs.calendar.app-ui-release-37 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\abc9573eaed744556aaf977ebbc4fb9f\transformed\ui-release\res
+com.patronhubdevs.calendar.app-room-ktx-2.7.1-38 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\b6f485854397370b56178f088dd77088\transformed\room-ktx-2.7.1\res
+com.patronhubdevs.calendar.app-lifecycle-service-2.9.0-39 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\b705828fb9c4d859f8f03410090042f8\transformed\lifecycle-service-2.9.0\res
+com.patronhubdevs.calendar.app-annotation-experimental-1.4.1-40 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\b896780e60ed889ee7409257ee368599\transformed\annotation-experimental-1.4.1\res
+com.patronhubdevs.calendar.app-lifecycle-runtime-release-41 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\b9e488f6ffaca0bc18c8b5acebce3baa\transformed\lifecycle-runtime-release\res
+com.patronhubdevs.calendar.app-core-ktx-1.16.0-42 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\be31b10e0e99edcee0c11928fac4a646\transformed\core-ktx-1.16.0\res
+com.patronhubdevs.calendar.app-core-viewtree-1.0.0-43 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\bf25f4154b6383320c1fde50794f7e56\transformed\core-viewtree-1.0.0\res
+com.patronhubdevs.calendar.app-navigation-runtime-release-44 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\c157733148b2ad229d094d1742ed61b3\transformed\navigation-runtime-release\res
+com.patronhubdevs.calendar.app-hilt-navigation-1.2.0-45 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\c1ba308809a991bd70dd462a93e59d7b\transformed\hilt-navigation-1.2.0\res
+com.patronhubdevs.calendar.app-lifecycle-runtime-compose-release-46 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\c7732672194580e89e72ac08a70b295f\transformed\lifecycle-runtime-compose-release\res
+com.patronhubdevs.calendar.app-lifecycle-process-2.9.0-47 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\ca6c40773d916b7646536464e244fea4\transformed\lifecycle-process-2.9.0\res
+com.patronhubdevs.calendar.app-work-runtime-2.7.1-48 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\cd51e823c4ce36e99486a1dc82ea52ad\transformed\work-runtime-2.7.1\res
+com.patronhubdevs.calendar.app-lifecycle-viewmodel-savedstate-release-49 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\d09a81266cd91a087e5f765630b25fa2\transformed\lifecycle-viewmodel-savedstate-release\res
+com.patronhubdevs.calendar.app-ui-util-release-50 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\ddb1818efa5e0d3dcaa4e936657d4577\transformed\ui-util-release\res
+com.patronhubdevs.calendar.app-sqlite-framework-release-51 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\de99926d5ebadd70e1b59e3d90aacb36\transformed\sqlite-framework-release\res
+com.patronhubdevs.calendar.app-foundation-release-52 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\ea83e30f386958370c6d93cedc622edb\transformed\foundation-release\res
+com.patronhubdevs.calendar.app-ui-geometry-release-53 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\ec1848794bf572db3cdeb922102f89a0\transformed\ui-geometry-release\res
+com.patronhubdevs.calendar.app-datastore-release-54 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\ed465dd3b0e771a7d8214c9785ef22de\transformed\datastore-release\res
+com.patronhubdevs.calendar.app-glance-1.1.1-55 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\edbd8bcfe671a52a0f439ec7fa08c296\transformed\glance-1.1.1\res
+com.patronhubdevs.calendar.app-datastore-core-release-56 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\f1235aafe47202922893d1dc38dace9e\transformed\datastore-core-release\res
+com.patronhubdevs.calendar.app-material3-release-57 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\f28c68986fbec2e833589baccbb5fb1c\transformed\material3-release\res
+com.patronhubdevs.calendar.app-lifecycle-livedata-2.9.0-58 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\f422af3403d1a7e4e9d0d4e3de41846f\transformed\lifecycle-livedata-2.9.0\res
+com.patronhubdevs.calendar.app-lifecycle-viewmodel-ktx-2.9.0-59 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\f55d8c7d2e4b4b71ec951e2046f96708\transformed\lifecycle-viewmodel-ktx-2.9.0\res
+com.patronhubdevs.calendar.app-animation-core-release-60 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\f5635e2e69cf1cbb6b0f5e2024b31d65\transformed\animation-core-release\res
+com.patronhubdevs.calendar.app-room-runtime-release-61 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\f75f142c9563f3ff3c6773dbdfb68f5a\transformed\room-runtime-release\res
+com.patronhubdevs.calendar.app-savedstate-compose-release-62 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\f81560ea23977b88f5d2e7831fd1cb4a\transformed\savedstate-compose-release\res
+com.patronhubdevs.calendar.app-material-icons-core-release-63 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\f84b7c835c924e2c195d4d73ff21c545\transformed\material-icons-core-release\res
+com.patronhubdevs.calendar.app-work-runtime-ktx-2.7.1-64 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\f946b00a03210dcc2c53dc8403262e22\transformed\work-runtime-ktx-2.7.1\res
+com.patronhubdevs.calendar.app-profileinstaller-1.4.0-65 C:\Users\R5 ai\.gradle\caches\8.11.1\transforms\f9c827a36d52a4dd5e6888c16512e7f2\transformed\profileinstaller-1.4.0\res
+com.patronhubdevs.calendar.app-pngs-66 G:\My-Workspace\Android\PatronHubDevsCalendar\app\build\generated\res\pngs\debug
+com.patronhubdevs.calendar.app-resValues-67 G:\My-Workspace\Android\PatronHubDevsCalendar\app\build\generated\res\resValues\debug
+com.patronhubdevs.calendar.app-packageDebugResources-68 G:\My-Workspace\Android\PatronHubDevsCalendar\app\build\intermediates\incremental\debug\packageDebugResources\merged.dir
+com.patronhubdevs.calendar.app-packageDebugResources-69 G:\My-Workspace\Android\PatronHubDevsCalendar\app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
+com.patronhubdevs.calendar.app-debug-70 G:\My-Workspace\Android\PatronHubDevsCalendar\app\build\intermediates\merged_res\debug\mergeDebugResources
+com.patronhubdevs.calendar.app-debug-71 G:\My-Workspace\Android\PatronHubDevsCalendar\app\src\debug\res
+com.patronhubdevs.calendar.app-main-72 G:\My-Workspace\Android\PatronHubDevsCalendar\app\src\main\res

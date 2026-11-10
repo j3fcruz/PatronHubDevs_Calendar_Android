@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#1A5FB4</color>
+    <string name="about_copyright" translatable="false">© 2026 PatronHubDevs IT Services. All rights reserved.</string>
+    <string name="about_license_summary">Proprietary software. Tap to read the full license.</string>
+    <string name="about_license_title">License</string>
+    <string name="about_no_browser">No browser app found.</string>
+    <string name="about_oss_body">AndroidX (Core, Activity, Lifecycle, Navigation, Room), Jetpack Compose and Material 3, Dagger Hilt, Kotlin and kotlinx.coroutines. All are licensed under the Apache License, Version 2.0.</string>
+    <string name="about_oss_title">Open-source components</string>
+    <string name="about_privacy_body">Your events stay on this device. This version uses no account, advertising, analytics or network access.</string>
+    <string name="about_privacy_title">Privacy</string>
+    <string name="about_publisher" translatable="false">PatronHubDevs IT Services</string>
+    <string name="about_publisher_label">Published by</string>
+    <string name="about_title">About</string>
+    <string name="about_version">Version %1$s (build %2$d)</string>
+    <string name="about_website_display" translatable="false">www.patronhubdevs.com</string>
+    <string name="about_website_label">Website</string>
+    <string name="about_website_url" translatable="false">https://www.patronhubdevs.com</string>
+    <string name="add_event">Add event</string>
+    <string name="agenda_empty_body">Events you add will appear here, grouped by day.</string>
+    <string name="agenda_empty_title">No upcoming events</string>
+    <string name="all_day">All day</string>
+    <string name="app_name">PatronHubDevs Calendar</string>
+    <string name="back">Back</string>
+    <string name="cancel">Cancel</string>
+    <string name="cd_day_with_events">%1$s, %2$d events</string>
+    <string name="cd_selected_day">%1$s, selected</string>
+    <string name="cd_today">%1$s, today</string>
+    <string name="close">Close</string>
+    <string name="color_option">Color %1$d</string>
+    <string name="default_color">Default color</string>
+    <string name="delete">Delete</string>
+    <string name="delete_confirm_body">This cannot be undone.</string>
+    <string name="delete_confirm_title">Delete this event?</string>
+    <string name="edit_event">Edit event</string>
+    <string name="error_description_too_long">Description is too long (max %1$d characters).</string>
+    <string name="error_end_before_start">The end must not be before the start.</string>
+    <string name="error_location_too_long">Location is too long (max %1$d characters).</string>
+    <string name="error_title_blank">Enter a title.</string>
+    <string name="error_title_too_long">Title is too long (max %1$d characters).</string>
+    <string name="event_not_found">This event no longer exists.</string>
+    <string name="field_all_day">All-day</string>
+    <string name="field_color">Color</string>
+    <string name="field_description">Description (optional)</string>
+    <string name="field_ends">Ends</string>
+    <string name="field_location">Location (optional)</string>
+    <string name="field_starts">Starts</string>
+    <string name="field_timezone">Timezone: %1$s</string>
+    <string name="field_title">Title</string>
+    <string name="load_more">Show later events</string>
+    <string name="menu_about">About</string>
+    <string name="menu_more">More options</string>
+    <string name="mode_day">Day</string>
+    <string name="mode_month">Month</string>
+    <string name="mode_week">Week</string>
+    <string name="more_events">+%1$d more</string>
+    <string name="nav_agenda">Agenda</string>
+    <string name="nav_calendar">Calendar</string>
+    <string name="new_event">New event</string>
+    <string name="next">Next</string>
+    <string name="no_events_day">Nothing scheduled for this day.</string>
+    <string name="ok">OK</string>
+    <string name="previous">Previous</string>
+    <string name="save">Save</string>
+    <string name="today">Today</string>
+    <string name="widget_month_description">Mini month calendar with today and event markers.</string>
+    <string name="widget_month_label">Month calendar</string>
+    <style name="Theme.PatronHubCalendar" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>
