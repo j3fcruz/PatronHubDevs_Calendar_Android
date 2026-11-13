@@ -33,6 +33,13 @@ object MonthWidgetModelFactory {
 
     fun clampOffset(offset: Int): Int = offset.coerceIn(-MAX_OFFSET, MAX_OFFSET)
 
+    /**
+     * A browsed month only lasts for the day it was chosen on: once the date changes the widget returns to the
+     * current month, so it can never keep showing a stale month after midnight.
+     */
+    fun effectiveOffset(storedAnchor: String?, storedOffset: Int, today: LocalDate): Int =
+        if (storedAnchor == today.toString()) clampOffset(storedOffset) else 0
+
     fun monthFor(today: LocalDate, offset: Int): YearMonth =
         CalendarBounds.coerce(YearMonth.from(today).plusMonths(clampOffset(offset).toLong()))
 

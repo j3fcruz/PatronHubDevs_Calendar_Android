@@ -15,6 +15,19 @@ Package `com.patronhubdevs.calendar` · min SDK 26 · default timezone `Asia/Man
 Long-press the home screen -> Widgets -> "Month calendar" (4x4, resizable). Shows the month grid, today highlighted, a dot under days that have events, and < / > buttons to browse months. Tapping the title jumps back to the current month (or opens the app when already there); tapping a day opens the app's Calendar. It reads only the local database (no network), refreshes after events are saved or deleted, on date/time/timezone change, and hourly. The grid model is pure and unit tested (`widget/month/MonthWidgetModel.kt`); the Glance rendering is not.
 Limitations: rounded corners and the today circle need Android 12+ (square on older); tapping a day does not yet pre-select that date in the app; the browse offset persists until reset.
 
+## Philippine holidays (Phase 3)
+Holiday data is not scraped at runtime. `holiday-tools/` (Python) turns primary-source proclamations into a draft, a human reviews it, and the release is canonical JSON signed with Ed25519. The app embeds only the public key, verifies the signature over the exact bytes (pure-Kotlin verifier, no dependency), rejects bad schema/dates/duplicates/unknown sources/downgrades, and imports in one Room transaction (a failure leaves the previous dataset intact). The Holidays tab lists holidays with year, category and region filters; each detail shows classification, coverage, proclamation number, verification status, source link, document hash and change history. See `holiday-tools/README.md` for the build, review, signing, key-backup and rotation procedures.
+Debug builds bundle a DEV-channel dataset (unreviewed, banner shown). Release builds accept only production datasets: put your reviewed release in `app/src/main/assets/holidays/` (`dataset.json`, `dataset.sig`, `public_key.txt`).
+Database is now schema v2 (migration 1->2 adds nullable columns only).
+
+## Holiday sync, calendar integration (Phase 4)
+* **Calendar:** month cells show a bar per holiday category (filled = day off, hollow = special WORKING day or not yet confirmed) and day numbers of days off turn red; the selected-day list shows holidays (name, category, tap for source-backed details) above your own events; week/day views list holidays in the all-day strip; a chip row filters categories (Regular, Special non-working, Special working, Eid'l Fitr, Eid'l Adha, Local, Provisional). Holidays and personal events live in separate tables and are never mixed.
+* **Display categories are derived** from the signed legal classification (Eid by its proclamation name, Local by scope, Provisional by status), so verified data is never rewritten.
+* **Background sync:** WorkManager checks at start when data is older than 7 days, then every 7 days (daily while this year's Eid or next year's proclamation is missing), plus a manual refresh button. Conditional requests (ETag), HTTPS only, signature + schema + date + duplicate + downgrade checks, one Room transaction. Offline or refused downloads never remove cached data.
+* **Configuration:** set `holidayDatasetBaseUrl` (https, no key) in `gradle.properties` or with `-P`. Empty = sync off, bundled data only. Calendarific/Nager keys are used only by the Python cross-check tool, never by the app.
+* **Network use:** the app now declares INTERNET to download signed holiday data; no personal data is sent.
+* Filipino (`values-fil`) covers navigation and holiday labels (draft wording; have a native speaker review). Filipino holiday names appear only when the dataset carries a verified one.
+
 ## About screen
 Top-bar menu (Calendar, Agenda) -> About: app name, version/build (from `BuildConfig`), publisher PatronHubDevs IT Services, website link, privacy summary, license, open-source notices. Edit text in `res/values/strings.xml`. The in-app license text is `res/raw/license.txt`; keep it identical to the root `LICENSE`. Update the privacy line when network sync is added.
 

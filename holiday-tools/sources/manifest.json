@@ -1,0 +1,63 @@
+{
+  "nameCorrections": {
+    "ESDA People Power Revolution Anniversary": "EDSA People Power Revolution Anniversary"
+  },
+  "sources": [
+    {
+      "id": "proc-1006-2025",
+      "issuingAuthority": "Office of the President of the Philippines",
+      "number": "1006",
+      "retrievalMethod": "web_fetch_text_snapshot",
+      "retrievedAt": "2026-11-10T03:08:00Z",
+      "series": 2025,
+      "sha256": "53b297a8e4450faedcb786b7f975da041d04e411e790120ac0d212028740eb37",
+      "signedDate": "2025-09-03",
+      "snapshotFile": "snapshots/proc_1006_2025.md",
+      "title": "DECLARING THE REGULAR HOLIDAYS AND SPECIAL (NON-WORKING) DAYS FOR THE YEAR 2026",
+      "type": "PROCLAMATION",
+      "url": "https://lawphil.net/executive/proc/proc2025/proc_1006_2025.html"
+    },
+    {
+      "id": "proc-1189-2026",
+      "issuingAuthority": "Office of the President of the Philippines",
+      "number": "1189",
+      "retrievalMethod": "web_fetch_text_snapshot",
+      "retrievedAt": "2026-11-10T03:08:00Z",
+      "series": 2026,
+      "sha256": "438a264305425aab6c31935e9afe0b48887627be238f2063e7740293e3479440",
+      "signedDate": "2026-03-12",
+      "snapshotFile": "snapshots/proc_1189_2026.md",
+      "title": "DECLARING FRIDAY, 20 MARCH 2026, A REGULAR HOLIDAY THROUGHOUT THE COUNTRY IN OBSERVANCE OF EID'L FITR (FEAST OF RAMADHAN)",
+      "type": "PROCLAMATION",
+      "url": "https://lawphil.net/executive/proc/proc2026/proc_1189_2026.html"
+    },
+    {
+      "id": "proc-1264-2026",
+      "issuingAuthority": "Office of the President of the Philippines",
+      "number": "1264",
+      "retrievalMethod": "web_fetch_text_snapshot",
+      "retrievedAt": "2026-11-10T03:08:00Z",
+      "series": 2026,
+      "sha256": "36a15cd24f21ebfd0fe00115ed0630d1242a0f26f3394a6dbd83e41253aa5fd7",
+      "signedDate": "2026-05-21",
+      "snapshotFile": "snapshots/proc_1264_2026.md",
+      "title": "DECLARING WEDNESDAY, 27 MAY 2026, A REGULAR HOLIDAY THROUGHOUT THE COUNTRY, IN OBSERVANCE OF THE EID'L ADHA (FEAST OF SACRIFICE)",
+      "type": "PROCLAMATION",
+      "url": "https://lawphil.net/executive/proc/proc2026/proc_1264_2026.html"
+    },
+    {
+      "id": "proc-1427-2026",
+      "issuingAuthority": "Office of the President of the Philippines",
+      "number": "1427",
+      "retrievalMethod": "web_fetch_text_snapshot",
+      "retrievedAt": "2026-11-10T03:08:00Z",
+      "series": 2026,
+      "sha256": "1527cdddaa6673a995470815a4570a8f684c92c80fef42af1f4a1554b19af972",
+      "signedDate": "2026-09-08",
+      "snapshotFile": "snapshots/proc_1427_2026.md",
+      "title": "DECLARING THE REGULAR HOLIDAYS AND SPECIAL (NON-WORKING) DAYS FOR THE YEAR 2027",
+      "type": "PROCLAMATION",
+      "url": "https://lawphil.net/executive/proc/proc2026/proc_1427_2026.html"
+    }
+  ]
+}

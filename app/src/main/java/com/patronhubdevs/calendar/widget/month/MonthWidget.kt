@@ -7,6 +7,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
 import androidx.glance.GlanceTheme
@@ -67,6 +68,9 @@ import java.time.DayOfWeek
 import java.util.Locale
 
 private val OffsetKey = intPreferencesKey("month_offset")
+
+/** The date the stored offset was chosen on; a different date means the offset is stale. */
+private val AnchorKey = stringPreferencesKey("offset_anchor_date")
 private val DeltaKey = ActionParameters.Key<Int>("delta")
 
 /** Same brand palette as the app, with automatic light/dark following the system. */
@@ -93,7 +97,10 @@ class MonthWidget : GlanceAppWidget() {
         val firstDay = DayOfWeek.SUNDAY // matches the app default
 
         val prefs = getAppWidgetState(context, PreferencesGlanceStateDefinition, id)
-        val offset = MonthWidgetModelFactory.clampOffset(prefs[OffsetKey] ?: 0)
+        val offset = MonthWidgetModelFactory.effectiveOffset(prefs[AnchorKey], prefs[OffsetKey] ?: 0, today)
+        if (prefs[AnchorKey] != today.toString()) {
+            updateAppWidgetState(context, id) { it[OffsetKey] = 0; it[AnchorKey] = today.toString() }
+        }
         val month = MonthWidgetModelFactory.monthFor(today, offset)
         val range = MonthWidgetModelFactory.gridRange(month, today, firstDay)
 
@@ -118,6 +125,8 @@ class MonthWidgetReceiver : GlanceAppWidgetReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
         super.onReceive(context, intent)
+        // Guarantees a refresh right after the next midnight even if the date broadcasts are not delivered.
+        MidnightRefresh.schedule(context, androidx.work.ExistingWorkPolicy.REPLACE)
         when (intent.action) {
             Intent.ACTION_DATE_CHANGED, Intent.ACTION_TIME_CHANGED, Intent.ACTION_TIMEZONE_CHANGED -> {
                 val pending = goAsync()
@@ -136,8 +145,11 @@ class MonthWidgetReceiver : GlanceAppWidgetReceiver() {
 class ChangeMonthAction : ActionCallback {
     override suspend fun onAction(context: Context, glanceId: GlanceId, parameters: ActionParameters) {
         val delta = parameters[DeltaKey] ?: 0
+        val today = EntryPointAccessors.fromApplication(context.applicationContext, WidgetEntryPoint::class.java).timeProvider().today()
         updateAppWidgetState(context, glanceId) { prefs ->
-            prefs[OffsetKey] = MonthWidgetModelFactory.clampOffset((prefs[OffsetKey] ?: 0) + delta)
+            val base = MonthWidgetModelFactory.effectiveOffset(prefs[AnchorKey], prefs[OffsetKey] ?: 0, today)
+            prefs[OffsetKey] = MonthWidgetModelFactory.clampOffset(base + delta)
+            prefs[AnchorKey] = today.toString()
         }
         MonthWidget().update(context, glanceId)
     }
@@ -153,7 +165,8 @@ class ResetMonthAction : ActionCallback {
 @Composable
 private fun MonthContent(model: MonthWidgetModel, offset: Int) {
     val context = LocalContext.current
-    val openApp = actionStartActivity<MainActivity>()
+    // Intent overload: the reified actionStartActivity<T>() is not available in the resolved Glance artifact.
+    val openApp = actionStartActivity(Intent(context, MainActivity::class.java))
     // Browsing another month: the title jumps back to the current one. Otherwise it opens the app.
     val titleAction = if (offset != 0) actionRunCallback<ResetMonthAction>() else openApp
     val colors = GlanceTheme.colors

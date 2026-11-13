@@ -7,6 +7,8 @@ import com.patronhubdevs.calendar.data.local.DefaultCalendarSeeder
 import com.patronhubdevs.calendar.data.local.Migrations
 import com.patronhubdevs.calendar.data.local.dao.CalendarDao
 import com.patronhubdevs.calendar.data.local.dao.EventDao
+import com.patronhubdevs.calendar.data.local.dao.HolidayDao
+import com.patronhubdevs.calendar.data.local.dao.SyncStateDao
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -28,4 +30,6 @@ object DatabaseModule {
 
     @Provides fun provideEventDao(db: AppDatabase): EventDao = db.eventDao()
     @Provides fun provideCalendarDao(db: AppDatabase): CalendarDao = db.calendarDao()
+    @Provides fun provideHolidayDao(db: AppDatabase): HolidayDao = db.holidayDao()
+    @Provides fun provideSyncStateDao(db: AppDatabase): SyncStateDao = db.syncStateDao()
 }

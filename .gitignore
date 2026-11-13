@@ -1,0 +1,22 @@
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+app/build/
+*.apk
+*.aab
+*.jks
+*.keystore
+keystore.properties
+
+# holiday-tools: never commit signing keys or caches
+*.pem
+*.key
+holiday-tools/**/__pycache__/
+holiday-tools/.pytest_cache/
+holiday-tools/sources/raw/

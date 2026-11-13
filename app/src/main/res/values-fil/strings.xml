@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Filipino strings for the holiday and navigation UI. DRAFT: have a native Filipino speaker review the wording
+  before release. Anything not listed here falls back to English. Official holiday names are NEVER translated
+  here: the dataset carries them (and a Filipino name only when one is verified).
+-->
+<resources>
+    <string name="nav_calendar">Kalendaryo</string>
+    <string name="nav_agenda">Agenda</string>
+    <string name="nav_holidays">Mga Pista Opisyal</string>
+    <string name="today">Ngayon</string>
+    <string name="previous">Nakaraan</string>
+    <string name="next">Susunod</string>
+    <string name="mode_month">Buwan</string>
+    <string name="mode_week">Linggo</string>
+    <string name="mode_day">Araw</string>
+    <string name="add_event">Magdagdag ng kaganapan</string>
+    <string name="no_events_day">Walang nakatakda sa araw na ito.</string>
+
+    <string name="holidays_title">Mga pista opisyal sa Pilipinas</string>
+    <string name="holidays_empty_title">Walang naka-install na datos ng pista opisyal</string>
+    <string name="holidays_none_for_filter">Walang pista opisyal na tumutugma sa mga filter.</string>
+    <string name="filter_all_areas">Lahat ng lugar</string>
+    <string name="filter_national">Buong bansa</string>
+
+    <string name="hcat_regular">Regular na pista opisyal</string>
+    <string name="hcat_special_non_working">Espesyal na araw na walang pasok</string>
+    <string name="hcat_special_working">Espesyal na araw na may pasok</string>
+    <string name="hcat_eid_fitr">Eid\'l Fitr</string>
+    <string name="hcat_eid_adha">Eid\'l Adha</string>
+    <string name="hcat_local">Lokal na pista opisyal</string>
+    <string name="hcat_provisional">Pansamantala</string>
+    <string name="working_day_note">Karaniwang araw ng trabaho</string>
+    <string name="not_yet_confirmed">Hindi pa opisyal na nakumpirma</string>
+
+    <string name="category_regular">Regular na pista opisyal</string>
+    <string name="category_special_non_working">Espesyal na araw na walang pasok</string>
+    <string name="category_special_working">Espesyal na araw na may pasok</string>
+    <string name="category_additional_special_non_working">Karagdagang espesyal na araw na walang pasok</string>
+    <string name="status_official">Opisyal</string>
+    <string name="status_pending">Naghihintay ng beripikasyon</string>
+    <string name="status_corrected">Naitama</string>
+    <string name="status_cancelled">Kinansela</string>
+    <string name="scope_national">Buong bansa</string>
+    <string name="scope_regional">Rehiyonal</string>
+    <string name="scope_provincial">Panlalawigan</string>
+    <string name="scope_city">Lungsod</string>
+    <string name="scope_municipality">Munisipalidad</string>
+    <string name="scope_barangay">Barangay</string>
+
+    <string name="dataset_info">Datos %1$s</string>
+    <string name="holiday_detail_title">Detalye ng pista opisyal</string>
+    <string name="detail_date">Petsa</string>
+    <string name="detail_classification">Uri</string>
+    <string name="detail_coverage">Sakop</string>
+    <string name="detail_proclamation">Proklamasyon</string>
+    <string name="detail_proclamation_value">Proklamasyon Blg. %1$s</string>
+    <string name="detail_verification">Beripikasyon</string>
+    <string name="detail_source">Pinagmulang dokumento</string>
+    <string name="detail_open_source">Tingnan ang pinagmulang dokumento</string>
+    <string name="detail_history">Kasaysayan ng pagbabago</string>
+
+    <string name="holidays_refresh">Tingnan kung may update</string>
+    <string name="holidays_last_checked">Huling sinuri %1$s</string>
+    <string name="holidays_sync_not_configured">Hindi naka-set up ang online na update sa build na ito. Gumagana nang offline ang mga naka-bundle na pista opisyal.</string>
+    <string name="holidays_sync_failed">Hindi makapag-check ng update. Ipinapakita ang mga naka-save na pista opisyal.</string>
+</resources>

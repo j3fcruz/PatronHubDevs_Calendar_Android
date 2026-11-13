@@ -82,8 +82,8 @@ public class AppDatabase_Impl : AppDatabase() {
   }
 
   protected override fun createOpenDelegate(): RoomOpenDelegate {
-    val _openDelegate: RoomOpenDelegate = object : RoomOpenDelegate(1,
-        "a6702e5d2e6972e543b1240104f8c505", "c8f3cbd1024400ca7c8d26e83c7f5251") {
+    val _openDelegate: RoomOpenDelegate = object : RoomOpenDelegate(3,
+        "3c17d3cd0fd1ccd9e7a7dd7bcf7e3e1c", "03ad2224706cb130a25fb931772a35ab") {
       public override fun createAllTables(connection: SQLiteConnection) {
         connection.execSQL("CREATE TABLE IF NOT EXISTS `calendars` (`id` TEXT NOT NULL, `name` TEXT NOT NULL, `colorArgb` INTEGER NOT NULL, `isDefault` INTEGER NOT NULL, `isVisible` INTEGER NOT NULL, `createdAt` INTEGER NOT NULL, `updatedAt` INTEGER NOT NULL, PRIMARY KEY(`id`))")
         connection.execSQL("CREATE TABLE IF NOT EXISTS `events` (`id` TEXT NOT NULL, `calendarId` TEXT NOT NULL, `title` TEXT NOT NULL, `description` TEXT, `location` TEXT, `colorArgb` INTEGER, `isAllDay` INTEGER NOT NULL, `startDate` TEXT, `endDate` TEXT, `startInstant` INTEGER, `endInstant` INTEGER, `zoneId` TEXT, `createdAt` INTEGER NOT NULL, `updatedAt` INTEGER NOT NULL, PRIMARY KEY(`id`), FOREIGN KEY(`calendarId`) REFERENCES `calendars`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )")
@@ -114,14 +114,14 @@ public class AppDatabase_Impl : AppDatabase() {
         connection.execSQL("CREATE TABLE IF NOT EXISTS `geographic_areas` (`id` TEXT NOT NULL, `scope` TEXT NOT NULL, `name` TEXT NOT NULL, `filipinoName` TEXT, `parentId` TEXT, PRIMARY KEY(`id`), FOREIGN KEY(`parentId`) REFERENCES `geographic_areas`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT )")
         connection.execSQL("CREATE INDEX IF NOT EXISTS `index_geographic_areas_parentId` ON `geographic_areas` (`parentId`)")
         connection.execSQL("CREATE INDEX IF NOT EXISTS `index_geographic_areas_scope` ON `geographic_areas` (`scope`)")
-        connection.execSQL("CREATE TABLE IF NOT EXISTS `holiday_sources` (`id` TEXT NOT NULL, `issuingAuthority` TEXT NOT NULL, `documentId` TEXT, `url` TEXT, `publishedDate` TEXT, `retrievedAt` INTEGER, PRIMARY KEY(`id`))")
-        connection.execSQL("CREATE TABLE IF NOT EXISTS `sync_state` (`feedId` TEXT NOT NULL, `datasetVersion` TEXT, `etag` TEXT, `lastModified` TEXT, `lastAttemptAt` INTEGER, `lastSuccessAt` INTEGER, `lastError` TEXT, PRIMARY KEY(`feedId`))")
+        connection.execSQL("CREATE TABLE IF NOT EXISTS `holiday_sources` (`id` TEXT NOT NULL, `issuingAuthority` TEXT NOT NULL, `documentId` TEXT, `url` TEXT, `publishedDate` TEXT, `retrievedAt` INTEGER, `title` TEXT, `signedDate` TEXT, `sha256` TEXT, `retrievalMethod` TEXT, PRIMARY KEY(`id`))")
+        connection.execSQL("CREATE TABLE IF NOT EXISTS `sync_state` (`feedId` TEXT NOT NULL, `datasetVersion` TEXT, `etag` TEXT, `lastModified` TEXT, `lastAttemptAt` INTEGER, `lastSuccessAt` INTEGER, `lastError` TEXT, `datasetSha256` TEXT, `datasetChannel` TEXT, `datasetInstalledAt` INTEGER, PRIMARY KEY(`feedId`))")
         connection.execSQL("CREATE TABLE IF NOT EXISTS `holiday_change_history` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `holidayId` TEXT NOT NULL, `changeType` TEXT NOT NULL, `previousJson` TEXT, `newJson` TEXT, `datasetVersion` TEXT NOT NULL, `changedAt` INTEGER NOT NULL)")
         connection.execSQL("CREATE INDEX IF NOT EXISTS `index_holiday_change_history_holidayId` ON `holiday_change_history` (`holidayId`)")
         connection.execSQL("CREATE INDEX IF NOT EXISTS `index_holiday_change_history_changedAt` ON `holiday_change_history` (`changedAt`)")
         connection.execSQL("CREATE TABLE IF NOT EXISTS `user_preferences` (`name` TEXT NOT NULL, `value` TEXT NOT NULL, `updatedAt` INTEGER NOT NULL, PRIMARY KEY(`name`))")
         connection.execSQL("CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)")
-        connection.execSQL("INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'a6702e5d2e6972e543b1240104f8c505')")
+        connection.execSQL("INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '3c17d3cd0fd1ccd9e7a7dd7bcf7e3e1c')")
       }
 
       public override fun dropAllTables(connection: SQLiteConnection) {
@@ -499,6 +499,14 @@ public class AppDatabase_Impl : AppDatabase() {
             0, null, TableInfo.CREATED_FROM_ENTITY))
         _columnsHolidaySources.put("retrievedAt", TableInfo.Column("retrievedAt", "INTEGER", false,
             0, null, TableInfo.CREATED_FROM_ENTITY))
+        _columnsHolidaySources.put("title", TableInfo.Column("title", "TEXT", false, 0, null,
+            TableInfo.CREATED_FROM_ENTITY))
+        _columnsHolidaySources.put("signedDate", TableInfo.Column("signedDate", "TEXT", false, 0,
+            null, TableInfo.CREATED_FROM_ENTITY))
+        _columnsHolidaySources.put("sha256", TableInfo.Column("sha256", "TEXT", false, 0, null,
+            TableInfo.CREATED_FROM_ENTITY))
+        _columnsHolidaySources.put("retrievalMethod", TableInfo.Column("retrievalMethod", "TEXT",
+            false, 0, null, TableInfo.CREATED_FROM_ENTITY))
         val _foreignKeysHolidaySources: MutableSet<TableInfo.ForeignKey> = mutableSetOf()
         val _indicesHolidaySources: MutableSet<TableInfo.Index> = mutableSetOf()
         val _infoHolidaySources: TableInfo = TableInfo("holiday_sources", _columnsHolidaySources,
@@ -528,6 +536,12 @@ public class AppDatabase_Impl : AppDatabase() {
             0, null, TableInfo.CREATED_FROM_ENTITY))
         _columnsSyncState.put("lastError", TableInfo.Column("lastError", "TEXT", false, 0, null,
             TableInfo.CREATED_FROM_ENTITY))
+        _columnsSyncState.put("datasetSha256", TableInfo.Column("datasetSha256", "TEXT", false, 0,
+            null, TableInfo.CREATED_FROM_ENTITY))
+        _columnsSyncState.put("datasetChannel", TableInfo.Column("datasetChannel", "TEXT", false, 0,
+            null, TableInfo.CREATED_FROM_ENTITY))
+        _columnsSyncState.put("datasetInstalledAt", TableInfo.Column("datasetInstalledAt",
+            "INTEGER", false, 0, null, TableInfo.CREATED_FROM_ENTITY))
         val _foreignKeysSyncState: MutableSet<TableInfo.ForeignKey> = mutableSetOf()
         val _indicesSyncState: MutableSet<TableInfo.Index> = mutableSetOf()
         val _infoSyncState: TableInfo = TableInfo("sync_state", _columnsSyncState,

@@ -41,6 +41,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.patronhubdevs.calendar.R
 import com.patronhubdevs.calendar.domain.calendar.WeekCalculator
 import com.patronhubdevs.calendar.domain.events.Event
+import com.patronhubdevs.calendar.domain.holidays.Holiday
+import com.patronhubdevs.calendar.domain.holidays.HolidayDisplayCategory
+import com.patronhubdevs.calendar.feature.holidays.HolidayFilterRow
+import com.patronhubdevs.calendar.feature.holidays.HolidayListItem
 import com.patronhubdevs.calendar.feature.common.DateFormatters
 import com.patronhubdevs.calendar.feature.common.EventListItem
 import com.patronhubdevs.calendar.navigation.AppOverflowMenu
@@ -58,6 +62,7 @@ fun CalendarRoute(
     onAddEvent: (LocalDate) -> Unit,
     onOpenEvent: (String) -> Unit,
     onOpenAbout: () -> Unit,
+    onOpenHoliday: (String) -> Unit,
     viewModel: CalendarViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -76,6 +81,8 @@ fun CalendarRoute(
         onAddEvent = onAddEvent,
         onOpenEvent = onOpenEvent,
         onOpenAbout = onOpenAbout,
+        onOpenHoliday = onOpenHoliday,
+        onHolidayCategoryToggled = viewModel::onHolidayCategoryToggled,
     )
 }
 
@@ -94,6 +101,8 @@ fun CalendarScreen(
     onAddEvent: (LocalDate) -> Unit,
     onOpenEvent: (String) -> Unit,
     onOpenAbout: () -> Unit,
+    onOpenHoliday: (String) -> Unit,
+    onHolidayCategoryToggled: (HolidayDisplayCategory) -> Unit,
 ) {
     val locale = remember(LocalConfiguration.current) { Locale.getDefault() }
     val title = when (state.mode) {
@@ -130,8 +139,9 @@ fun CalendarScreen(
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
             ModeSelector(state.mode, onModeChanged)
+            if (state.hasHolidayData) HolidayFilterRow(state.visibleHolidayCategories, onHolidayCategoryToggled)
             when (state.mode) {
-                CalendarMode.MONTH -> MonthContent(state, onDateSelected, onVisibleMonthChanged, onOpenEvent, locale)
+                CalendarMode.MONTH -> MonthContent(state, onDateSelected, onVisibleMonthChanged, onOpenEvent, onOpenHoliday, locale)
                 CalendarMode.WEEK -> TimeGridView(
                     days = state.weekDates,
                     eventsByDate = state.eventsByDate,
@@ -144,6 +154,7 @@ fun CalendarScreen(
                     },
                     onEventClick = { onOpenEvent(it.id) },
                     modifier = Modifier.fillMaxSize(),
+                    holidaysByDate = state.holidaysByDate,
                 )
                 CalendarMode.DAY -> TimeGridView(
                     days = listOf(state.selectedDate),
@@ -154,6 +165,7 @@ fun CalendarScreen(
                     onDayClick = {},
                     onEventClick = { onOpenEvent(it.id) },
                     modifier = Modifier.fillMaxSize(),
+                    holidaysByDate = state.holidaysByDate,
                 )
             }
         }
@@ -192,6 +204,7 @@ private fun MonthContent(
     onDateSelected: (LocalDate) -> Unit,
     onVisibleMonthChanged: (java.time.YearMonth) -> Unit,
     onOpenEvent: (String) -> Unit,
+    onOpenHoliday: (String) -> Unit,
     locale: Locale,
 ) {
     BoxWithConstraints(Modifier.fillMaxSize()) {
@@ -208,11 +221,12 @@ private fun MonthContent(
                     onDateSelected = onDateSelected,
                     onVisibleMonthChanged = onVisibleMonthChanged,
                     modifier = Modifier.weight(1.6f).fillMaxSize().padding(horizontal = 8.dp),
+                    holidaysByDate = state.holidaysByDate,
                     cellHeight = null,
                     showChips = true,
                 )
                 VerticalDivider()
-                SelectedDayPanel(state, onOpenEvent, locale, Modifier.weight(1f).fillMaxSize())
+                SelectedDayPanel(state, onOpenEvent, onOpenHoliday, locale, Modifier.weight(1f).fillMaxSize())
             }
         } else {
             Column(Modifier.fillMaxSize()) {
@@ -225,9 +239,10 @@ private fun MonthContent(
                     onDateSelected = onDateSelected,
                     onVisibleMonthChanged = onVisibleMonthChanged,
                     modifier = Modifier.padding(horizontal = 8.dp),
+                    holidaysByDate = state.holidaysByDate,
                 )
                 HorizontalDivider(Modifier.padding(top = 4.dp))
-                SelectedDayPanel(state, onOpenEvent, locale, Modifier.weight(1f).fillMaxWidth())
+                SelectedDayPanel(state, onOpenEvent, onOpenHoliday, locale, Modifier.weight(1f).fillMaxWidth())
             }
         }
     }
@@ -237,6 +252,7 @@ private fun MonthContent(
 private fun SelectedDayPanel(
     state: CalendarUiState,
     onOpenEvent: (String) -> Unit,
+    onOpenHoliday: (String) -> Unit,
     locale: Locale,
     modifier: Modifier = Modifier,
 ) {
@@ -246,18 +262,20 @@ private fun SelectedDayPanel(
             style = MaterialTheme.typography.titleSmall,
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
         )
-        DayEventsList(state.selectedDayEvents, state.zone, locale, onOpenEvent)
+        DayEventsList(state.selectedDayHolidays, state.selectedDayEvents, state.zone, locale, onOpenEvent, onOpenHoliday)
     }
 }
 
 @Composable
 private fun DayEventsList(
+    holidays: List<Holiday>,
     events: List<Event>,
     zone: java.time.ZoneId,
     locale: Locale,
     onOpenEvent: (String) -> Unit,
+    onOpenHoliday: (String) -> Unit,
 ) {
-    if (events.isEmpty()) {
+    if (events.isEmpty() && holidays.isEmpty()) {
         Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.TopCenter) {
             Text(
                 text = stringResource(R.string.no_events_day),
@@ -272,6 +290,10 @@ private fun DayEventsList(
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 96.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
+        // Official holidays first, visually and structurally separate from the user's own events.
+        items(holidays, key = { "holiday-" + it.id }) { h ->
+            HolidayListItem(h, locale.language, onClick = { onOpenHoliday(h.id) })
+        }
         items(events, key = { it.id }) { event ->
             EventListItem(event, zone, locale, onClick = { onOpenEvent(event.id) })
         }

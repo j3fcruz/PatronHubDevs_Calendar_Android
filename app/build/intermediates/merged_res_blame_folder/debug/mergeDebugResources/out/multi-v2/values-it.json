@@ -1,78 +1,10 @@
 {
     "logs": [
         {
-            "outputFile": "com.patronhubdevs.calendar.app-mergeDebugResources-68:/values-it/values-it.xml",
+            "outputFile": "com.patronhubdevs.calendar.app-mergeDebugResources-69:/values-it/values-it.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\R5 ai\\.gradle\\caches\\8.11.1\\transforms\\abc9573eaed744556aaf977ebbc4fb9f\\transformed\\ui-release\\res\\values-it\\values-it.xml",
-                    "from": {
-                        "startLines": "3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21",
-                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
-                        "startOffsets": "196,296,383,481,581,668,747,853,946,1041,1125,1213,1298,1383,1459,1531,1601,1679,1748",
-                        "endColumns": "99,86,97,99,86,78,105,92,94,83,87,84,84,75,71,69,77,68,120",
-                        "endOffsets": "291,378,476,576,663,742,848,941,1036,1120,1208,1293,1378,1454,1526,1596,1674,1743,1864"
-                    },
-                    "to": {
-                        "startLines": "10,11,12,13,14,18,19,78,79,80,81,82,83,84,85,86,88,89,90",
-                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
-                        "startOffsets": "942,1042,1129,1227,1327,1848,1927,8544,8637,8732,8816,8904,8989,9074,9150,9222,9393,9471,9540",
-                        "endColumns": "99,86,97,99,86,78,105,92,94,83,87,84,84,75,71,69,77,68,120",
-                        "endOffsets": "1037,1124,1222,1322,1409,1922,2028,8632,8727,8811,8899,8984,9069,9145,9217,9287,9466,9535,9656"
-                    }
-                },
-                {
-                    "source": "C:\\Users\\R5 ai\\.gradle\\caches\\8.11.1\\transforms\\07ae76af4f5a64615614d4d2295d9c92\\transformed\\glance-appwidget-1.1.1\\res\\values-it\\values-it.xml",
-                    "from": {
-                        "startLines": "2,3,4",
-                        "startColumns": "4,4,4",
-                        "startOffsets": "55,244,363",
-                        "endColumns": "188,118,125",
-                        "endOffsets": "239,358,484"
-                    },
-                    "to": {
-                        "startLines": "15,16,17",
-                        "startColumns": "4,4,4",
-                        "startOffsets": "1414,1603,1722",
-                        "endColumns": "188,118,125",
-                        "endOffsets": "1598,1717,1843"
-                    }
-                },
-                {
-                    "source": "C:\\Users\\R5 ai\\.gradle\\caches\\8.11.1\\transforms\\3c71129e6f1685d42934bd5cc17da42d\\transformed\\material-release\\res\\values-it\\values-it.xml",
-                    "from": {
-                        "startLines": "2",
-                        "startColumns": "4",
-                        "startOffsets": "55",
-                        "endColumns": "88",
-                        "endOffsets": "139"
-                    },
-                    "to": {
-                        "startLines": "77",
-                        "startColumns": "4",
-                        "startOffsets": "8455",
-                        "endColumns": "88",
-                        "endOffsets": "8539"
-                    }
-                },
-                {
-                    "source": "C:\\Users\\R5 ai\\.gradle\\caches\\8.11.1\\transforms\\52f67542e282927fc99f2398c0566365\\transformed\\core-1.16.0\\res\\values-it\\values-it.xml",
-                    "from": {
-                        "startLines": "2,3,4,5,6,7,8,9",
-                        "startColumns": "4,4,4,4,4,4,4,4",
-                        "startOffsets": "55,153,255,354,456,565,672,802",
-                        "endColumns": "97,101,98,101,108,106,129,100",
-                        "endOffsets": "148,250,349,451,560,667,797,898"
-                    },
-                    "to": {
-                        "startLines": "3,4,5,6,7,8,9,87",
-                        "startColumns": "4,4,4,4,4,4,4,4",
-                        "startOffsets": "195,293,395,494,596,705,812,9292",
-                        "endColumns": "97,101,98,101,108,106,129,100",
-                        "endOffsets": "288,390,489,591,700,807,937,9388"
-                    }
-                },
-                {
-                    "source": "C:\\Users\\R5 ai\\.gradle\\caches\\8.11.1\\transforms\\f28c68986fbec2e833589baccbb5fb1c\\transformed\\material3-release\\res\\values-it\\values-it.xml",
+                    "source": "C:\\Users\\R5 ai\\.gradle\\caches\\8.11.1\\transforms\\1482fc27fa5671c35e29583ce140351a\\transformed\\material3-release\\res\\values-it\\values-it.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
@@ -89,7 +21,58 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\R5 ai\\.gradle\\caches\\8.11.1\\transforms\\ea83e30f386958370c6d93cedc622edb\\transformed\\foundation-release\\res\\values-it\\values-it.xml",
+                    "source": "C:\\Users\\R5 ai\\.gradle\\caches\\8.11.1\\transforms\\d5605990e2e06d055c8b97f579b72f95\\transformed\\material-release\\res\\values-it\\values-it.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "88",
+                        "endOffsets": "139"
+                    },
+                    "to": {
+                        "startLines": "77",
+                        "startColumns": "4",
+                        "startOffsets": "8455",
+                        "endColumns": "88",
+                        "endOffsets": "8539"
+                    }
+                },
+                {
+                    "source": "C:\\Users\\R5 ai\\.gradle\\caches\\8.11.1\\transforms\\5cf9902452062736fb7d2d1663348943\\transformed\\glance-appwidget-1.1.1\\res\\values-it\\values-it.xml",
+                    "from": {
+                        "startLines": "2,3,4",
+                        "startColumns": "4,4,4",
+                        "startOffsets": "55,244,363",
+                        "endColumns": "188,118,125",
+                        "endOffsets": "239,358,484"
+                    },
+                    "to": {
+                        "startLines": "15,16,17",
+                        "startColumns": "4,4,4",
+                        "startOffsets": "1414,1603,1722",
+                        "endColumns": "188,118,125",
+                        "endOffsets": "1598,1717,1843"
+                    }
+                },
+                {
+                    "source": "C:\\Users\\R5 ai\\.gradle\\caches\\8.11.1\\transforms\\cb33b024011790de234865abf54a8031\\transformed\\ui-release\\res\\values-it\\values-it.xml",
+                    "from": {
+                        "startLines": "3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21",
+                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "196,296,383,481,581,668,747,853,946,1041,1125,1213,1298,1383,1459,1531,1601,1679,1748",
+                        "endColumns": "99,86,97,99,86,78,105,92,94,83,87,84,84,75,71,69,77,68,120",
+                        "endOffsets": "291,378,476,576,663,742,848,941,1036,1120,1208,1293,1378,1454,1526,1596,1674,1743,1864"
+                    },
+                    "to": {
+                        "startLines": "10,11,12,13,14,18,19,78,79,80,81,82,83,84,85,86,88,89,90",
+                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "942,1042,1129,1227,1327,1848,1927,8544,8637,8732,8816,8904,8989,9074,9150,9222,9393,9471,9540",
+                        "endColumns": "99,86,97,99,86,78,105,92,94,83,87,84,84,75,71,69,77,68,120",
+                        "endOffsets": "1037,1124,1222,1322,1409,1922,2028,8632,8727,8811,8899,8984,9069,9145,9217,9287,9466,9535,9656"
+                    }
+                },
+                {
+                    "source": "C:\\Users\\R5 ai\\.gradle\\caches\\8.11.1\\transforms\\b9b71e56cc95a3ec25ff11758ee7211b\\transformed\\foundation-release\\res\\values-it\\values-it.xml",
                     "from": {
                         "startLines": "2,3,4",
                         "startColumns": "4,4,4",
@@ -103,6 +86,23 @@
                         "startOffsets": "105,9661,9759",
                         "endColumns": "89,97,98",
                         "endOffsets": "190,9754,9853"
+                    }
+                },
+                {
+                    "source": "C:\\Users\\R5 ai\\.gradle\\caches\\8.11.1\\transforms\\be8b5d098cd19792ca00269c71b17197\\transformed\\core-1.16.0\\res\\values-it\\values-it.xml",
+                    "from": {
+                        "startLines": "2,3,4,5,6,7,8,9",
+                        "startColumns": "4,4,4,4,4,4,4,4",
+                        "startOffsets": "55,153,255,354,456,565,672,802",
+                        "endColumns": "97,101,98,101,108,106,129,100",
+                        "endOffsets": "148,250,349,451,560,667,797,898"
+                    },
+                    "to": {
+                        "startLines": "3,4,5,6,7,8,9,87",
+                        "startColumns": "4,4,4,4,4,4,4,4",
+                        "startOffsets": "195,293,395,494,596,705,812,9292",
+                        "endColumns": "97,101,98,101,108,106,129,100",
+                        "endOffsets": "288,390,489,591,700,807,937,9388"
                     }
                 }
             ]

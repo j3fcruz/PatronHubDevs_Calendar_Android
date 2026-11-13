@@ -44,7 +44,7 @@ import com.patronhubdevs.calendar.domain.calendar.DEFAULT_CALENDAR_ID
         HolidayChangeHistoryEntity::class,
         UserPreferenceEntity::class,
     ],
-    version = 1,
+    version = 3,
     exportSchema = true,
 )
 @TypeConverters(Converters::class)

@@ -1,0 +1,295 @@
+{
+  "decisions": {
+    "ph-2026-01-01-new-years-day": {
+      "decision": "pending",
+      "evidence": "| New Year's Day | - | 1 January (Thursday) |",
+      "problems": [],
+      "reason": null,
+      "resolution": null
+    },
+    "ph-2026-02-17-chinese-new-year": {
+      "decision": "pending",
+      "evidence": "| Chinese New Year | - | 17 February (Tuesday) |",
+      "problems": [],
+      "reason": null,
+      "resolution": null
+    },
+    "ph-2026-02-25-edsa-people-power-revolution-anniversary": {
+      "decision": "pending",
+      "evidence": "| EDSA People Power Revolution Anniversary | - | 25 February (Wednesday) |",
+      "problems": [],
+      "reason": null,
+      "resolution": null
+    },
+    "ph-2026-03-20-eidl-fitr": {
+      "decision": "pending",
+      "evidence": "DECLARING FRIDAY, 20 MARCH 2026, A REGULAR HOLIDAY THROUGHOUT THE COUNTRY IN OBSERVANCE OF EID'L FITR (FEAST OF RAMADHAN)",
+      "problems": [],
+      "reason": null,
+      "resolution": null
+    },
+    "ph-2026-04-02-maundy-thursday": {
+      "decision": "pending",
+      "evidence": "| Maundy Thursday | - | 2 April |",
+      "problems": [],
+      "reason": null,
+      "resolution": null
+    },
+    "ph-2026-04-03-good-friday": {
+      "decision": "pending",
+      "evidence": "| Good Friday | - | 3 April |",
+      "problems": [],
+      "reason": null,
+      "resolution": null
+    },
+    "ph-2026-04-04-black-saturday": {
+      "decision": "pending",
+      "evidence": "| Black Saturday | - | 4 April |",
+      "problems": [],
+      "reason": null,
+      "resolution": null
+    },
+    "ph-2026-04-09-araw-ng-kagitingan": {
+      "decision": "pending",
+      "evidence": "| Araw ng Kagitingan | - | 9 April (Thursday) |",
+      "problems": [],
+      "reason": null,
+      "resolution": null
+    },
+    "ph-2026-05-01-labor-day": {
+      "decision": "pending",
+      "evidence": "| Labor Day | - | 1 May (Friday) |",
+      "problems": [],
+      "reason": null,
+      "resolution": null
+    },
+    "ph-2026-05-27-eidl-adha": {
+      "decision": "pending",
+      "evidence": "DECLARING WEDNESDAY, 27 MAY 2026, A REGULAR HOLIDAY THROUGHOUT THE COUNTRY, IN OBSERVANCE OF THE EID'L ADHA (FEAST OF SACRIFICE)",
+      "problems": [],
+      "reason": null,
+      "resolution": null
+    },
+    "ph-2026-06-12-independence-day": {
+      "decision": "pending",
+      "evidence": "| Independence Day | - | 12 June (Friday) |",
+      "problems": [],
+      "reason": null,
+      "resolution": null
+    },
+    "ph-2026-08-21-ninoy-aquino-day": {
+      "decision": "pending",
+      "evidence": "| Ninoy Aquino Day | - | 21 August (Friday) |",
+      "problems": [],
+      "reason": null,
+      "resolution": null
+    },
+    "ph-2026-08-31-national-heroes-day": {
+      "decision": "pending",
+      "evidence": "| National Heroes Day | - | 31 August (Last Monday of August) |",
+      "problems": [],
+      "reason": null,
+      "resolution": null
+    },
+    "ph-2026-11-01-all-saints-day": {
+      "decision": "pending",
+      "evidence": "| All Saints' Day | - | 1 November (Sunday) |",
+      "problems": [],
+      "reason": null,
+      "resolution": null
+    },
+    "ph-2026-11-02-all-souls-day": {
+      "decision": "pending",
+      "evidence": "| All Souls' Day | - | 2 November (Monday) |",
+      "problems": [],
+      "reason": null,
+      "resolution": null
+    },
+    "ph-2026-11-30-bonifacio-day": {
+      "decision": "pending",
+      "evidence": "| Bonifacio Day | - | 30 November (Monday) |",
+      "problems": [],
+      "reason": null,
+      "resolution": null
+    },
+    "ph-2026-12-08-feast-of-the-immaculate-conception-of-mary": {
+      "decision": "pending",
+      "evidence": "| Feast of the Immaculate Conception of Mary | - | 8 December (Tuesday) |",
+      "problems": [],
+      "reason": null,
+      "resolution": null
+    },
+    "ph-2026-12-24-christmas-eve": {
+      "decision": "pending",
+      "evidence": "| Christmas Eve | - | 24 December (Thursday) |",
+      "problems": [],
+      "reason": null,
+      "resolution": null
+    },
+    "ph-2026-12-25-christmas-day": {
+      "decision": "pending",
+      "evidence": "| Christmas Day | - | 25 December (Friday) |",
+      "problems": [],
+      "reason": null,
+      "resolution": null
+    },
+    "ph-2026-12-30-rizal-day": {
+      "decision": "pending",
+      "evidence": "| Rizal Day | - | 30 December (Wednesday) |",
+      "problems": [],
+      "reason": null,
+      "resolution": null
+    },
+    "ph-2026-12-31-last-day-of-the-year": {
+      "decision": "pending",
+      "evidence": "| Last Day of the Year | - | 31 December (Thursday) |",
+      "problems": [],
+      "reason": null,
+      "resolution": null
+    },
+    "ph-2027-01-01-new-years-day": {
+      "decision": "pending",
+      "evidence": "| New Year's Day | - | 1 | | January (Friday) |",
+      "problems": [],
+      "reason": null,
+      "resolution": null
+    },
+    "ph-2027-02-06-chinese-new-year": {
+      "decision": "pending",
+      "evidence": "| Chinese New Year | - | 6 | | February (Saturday) |",
+      "problems": [
+        "classification conflict: table places it under SPECIAL_WORKING, but the recitals describe 2027-02-06 as nonworking"
+      ],
+      "reason": null,
+      "resolution": null
+    },
+    "ph-2027-02-25-edsa-people-power-revolution-anniversary": {
+      "decision": "pending",
+      "evidence": "| ESDA People Power Revolution Anniversary | - | 25 | | February (Thursday) |",
+      "problems": [],
+      "reason": null,
+      "resolution": null
+    },
+    "ph-2027-03-25-maundy-thursday": {
+      "decision": "pending",
+      "evidence": "| Maundy Thursday | - | 25 | | March |",
+      "problems": [],
+      "reason": null,
+      "resolution": null
+    },
+    "ph-2027-03-26-good-friday": {
+      "decision": "pending",
+      "evidence": "| Good Friday | - | 26 | | March |",
+      "problems": [],
+      "reason": null,
+      "resolution": null
+    },
+    "ph-2027-03-27-black-saturday": {
+      "decision": "pending",
+      "evidence": "| Black Saturday | - | 27 | | March |",
+      "problems": [
+        "classification conflict: table places it under SPECIAL_WORKING, but the recitals describe 2027-03-27 as nonworking"
+      ],
+      "reason": null,
+      "resolution": null
+    },
+    "ph-2027-04-09-araw-ng-kagitingan": {
+      "decision": "pending",
+      "evidence": "| Araw ng Kagitingan | - | 9 | | April (Friday) |",
+      "problems": [],
+      "reason": null,
+      "resolution": null
+    },
+    "ph-2027-05-01-labor-day": {
+      "decision": "pending",
+      "evidence": "| Labor Day | - | 1 | | May (Saturday) |",
+      "problems": [],
+      "reason": null,
+      "resolution": null
+    },
+    "ph-2027-06-12-independence-day": {
+      "decision": "pending",
+      "evidence": "| Independence Day | - | 12 | | June (Saturday) |",
+      "problems": [],
+      "reason": null,
+      "resolution": null
+    },
+    "ph-2027-08-21-ninoy-aquino-day": {
+      "decision": "pending",
+      "evidence": "| Ninoy Aquino Day | - | 21 | | August (Saturday) |",
+      "problems": [],
+      "reason": null,
+      "resolution": null
+    },
+    "ph-2027-08-30-national-heroes-day": {
+      "decision": "pending",
+      "evidence": "| National Heroes Day | - | 30 | | August (Last Monday of August) |",
+      "problems": [],
+      "reason": null,
+      "resolution": null
+    },
+    "ph-2027-11-01-all-saints-day": {
+      "decision": "pending",
+      "evidence": "| All Saints' Day | - | 1 | | November (Monday) |",
+      "problems": [],
+      "reason": null,
+      "resolution": null
+    },
+    "ph-2027-11-02-all-souls-day": {
+      "decision": "pending",
+      "evidence": "| All Souls' Day | - | 2 | | November (Tuesday) |",
+      "problems": [
+        "classification conflict: table places it under SPECIAL_WORKING, but the recitals describe 2027-11-02 as nonworking"
+      ],
+      "reason": null,
+      "resolution": null
+    },
+    "ph-2027-11-30-bonifacio-day": {
+      "decision": "pending",
+      "evidence": "| Bonifacio Day | - | 30 | | November (Tuesday) |",
+      "problems": [],
+      "reason": null,
+      "resolution": null
+    },
+    "ph-2027-12-08-feast-of-immaculate-conception-of-mary": {
+      "decision": "pending",
+      "evidence": "| Feast of Immaculate Conception of Mary | - | 8 | | December (Wednesday) |",
+      "problems": [],
+      "reason": null,
+      "resolution": null
+    },
+    "ph-2027-12-24-christmas-eve": {
+      "decision": "pending",
+      "evidence": "| Christmas Eve | - | 24 | | December (Friday) |",
+      "problems": [
+        "classification conflict: table places it under SPECIAL_WORKING, but the recitals describe 2027-12-24 as nonworking"
+      ],
+      "reason": null,
+      "resolution": null
+    },
+    "ph-2027-12-25-christmas-day": {
+      "decision": "pending",
+      "evidence": "| Christmas Day | - | 25 | | December (Saturday) |",
+      "problems": [],
+      "reason": null,
+      "resolution": null
+    },
+    "ph-2027-12-30-rizal-day": {
+      "decision": "pending",
+      "evidence": "| Rizal Day | - | 30 | | December (Thursday) |",
+      "problems": [],
+      "reason": null,
+      "resolution": null
+    },
+    "ph-2027-12-31-last-day-of-the-year": {
+      "decision": "pending",
+      "evidence": "| Last Day of the Year | - | 31 | | December (Friday) |",
+      "problems": [],
+      "reason": null,
+      "resolution": null
+    }
+  },
+  "draftSha256": "33a6e275db0345947458b9483055a38ad1856595775e7b3abe9962d32f516333",
+  "reviewedAt": null,
+  "reviewer": null
+}

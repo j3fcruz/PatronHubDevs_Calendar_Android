@@ -37,6 +37,8 @@ import androidx.compose.ui.unit.dp
 import com.patronhubdevs.calendar.core.designsystem.contentColorFor
 import com.patronhubdevs.calendar.domain.calendar.DayEventLayout
 import com.patronhubdevs.calendar.domain.events.Event
+import com.patronhubdevs.calendar.domain.holidays.Holiday
+import com.patronhubdevs.calendar.feature.holidays.HolidayChip
 import com.patronhubdevs.calendar.feature.common.DateFormatters
 import com.patronhubdevs.calendar.feature.common.eventColor
 import com.patronhubdevs.calendar.feature.common.eventTimeLabel
@@ -63,6 +65,7 @@ fun TimeGridView(
     onDayClick: (LocalDate) -> Unit,
     onEventClick: (Event) -> Unit,
     modifier: Modifier = Modifier,
+    holidaysByDate: Map<LocalDate, List<Holiday>> = emptyMap(),
 ) {
     val locale = remember(LocalConfiguration.current) { Locale.getDefault() }
     val density = LocalDensity.current
@@ -71,7 +74,7 @@ fun TimeGridView(
 
     Column(modifier) {
         DayHeaders(days, today, selectedDate, locale, onDayClick)
-        AllDayStrip(days, eventsByDate, onEventClick, compact)
+        AllDayStrip(days, eventsByDate, holidaysByDate, onEventClick, compact, locale.language)
         HorizontalDivider()
         Row(Modifier.fillMaxSize().verticalScroll(scrollState)) {
             HourGutter(locale)
@@ -135,16 +138,20 @@ private fun DayHeaders(
 private fun AllDayStrip(
     days: List<LocalDate>,
     eventsByDate: Map<LocalDate, List<Event>>,
+    holidaysByDate: Map<LocalDate, List<Holiday>>,
     onEventClick: (Event) -> Unit,
     compact: Boolean,
+    language: String,
 ) {
     val perDay = days.map { d -> eventsByDate[d].orEmpty().filter { it.isAllDay } }
-    if (perDay.all { it.isEmpty() }) return
+    val holidaysPerDay = days.map { holidaysByDate[it].orEmpty() }
+    if (perDay.all { it.isEmpty() } && holidaysPerDay.all { it.isEmpty() }) return
     val maxShown = if (compact) 2 else 4
     Row(Modifier.fillMaxWidth().padding(bottom = 4.dp)) {
         Box(Modifier.width(GUTTER_WIDTH))
-        perDay.forEach { allDay ->
+        perDay.forEachIndexed { index, allDay ->
             Column(Modifier.weight(1f).padding(horizontal = 1.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                holidaysPerDay[index].take(maxShown).forEach { HolidayChip(it, language) }
                 allDay.take(maxShown).forEach { event ->
                     val bg = eventColor(event)
                     Text(

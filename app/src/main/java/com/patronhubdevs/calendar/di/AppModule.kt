@@ -5,6 +5,8 @@ import com.patronhubdevs.calendar.core.common.UuidGenerator
 import com.patronhubdevs.calendar.core.datetime.SystemTimeProvider
 import com.patronhubdevs.calendar.core.datetime.TimeProvider
 import com.patronhubdevs.calendar.data.repository.EventRepositoryImpl
+import com.patronhubdevs.calendar.data.repository.HolidayRepositoryImpl
+import com.patronhubdevs.calendar.domain.holidays.HolidayRepository
 import com.patronhubdevs.calendar.domain.events.DeleteEventUseCase
 import com.patronhubdevs.calendar.domain.events.EventChangeNotifier
 import com.patronhubdevs.calendar.domain.events.EventRepository
@@ -24,6 +26,9 @@ import javax.inject.Singleton
 abstract class RepositoryModule {
     @Binds
     abstract fun bindEventRepository(impl: EventRepositoryImpl): EventRepository
+
+    @Binds
+    abstract fun bindHolidayRepository(impl: HolidayRepositoryImpl): HolidayRepository
 
     @Binds
     abstract fun bindEventChangeNotifier(impl: GlanceEventChangeNotifier): EventChangeNotifier

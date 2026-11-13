@@ -1,10 +1,10 @@
 {
     "logs": [
         {
-            "outputFile": "com.patronhubdevs.calendar.app-mergeDebugResources-68:/values-v23/values-v23.xml",
+            "outputFile": "com.patronhubdevs.calendar.app-mergeDebugResources-69:/values-v23/values-v23.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\R5 ai\\.gradle\\caches\\8.11.1\\transforms\\07ae76af4f5a64615614d4d2295d9c92\\transformed\\glance-appwidget-1.1.1\\res\\values-v23\\values-v23.xml",
+                    "source": "C:\\Users\\R5 ai\\.gradle\\caches\\8.11.1\\transforms\\5cf9902452062736fb7d2d1663348943\\transformed\\glance-appwidget-1.1.1\\res\\values-v23\\values-v23.xml",
                     "from": {
                         "startLines": "2",
                         "startColumns": "4",
@@ -21,7 +21,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\R5 ai\\.gradle\\caches\\8.11.1\\transforms\\cd51e823c4ce36e99486a1dc82ea52ad\\transformed\\work-runtime-2.7.1\\res\\values-v23\\values-v23.xml",
+                    "source": "C:\\Users\\R5 ai\\.gradle\\caches\\8.11.1\\transforms\\9b69e155f94b2c8554404334ae5ef27d\\transformed\\work-runtime-2.10.0\\res\\values-v23\\values-v23.xml",
                     "from": {
                         "startLines": "2,3",
                         "startColumns": "4,4",

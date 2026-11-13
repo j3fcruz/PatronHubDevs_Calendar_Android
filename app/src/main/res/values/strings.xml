@@ -69,7 +69,7 @@
     <string name="about_no_browser">No browser app found.</string>
     <string name="about_copyright" translatable="false">© 2026 PatronHubDevs IT Services. All rights reserved.</string>
     <string name="about_privacy_title">Privacy</string>
-    <string name="about_privacy_body">Your events stay on this device. This version uses no account, advertising, analytics or network access.</string>
+    <string name="about_privacy_body">Your events, tasks and notes stay on this device. There is no account, advertising or analytics. The only network use is downloading signed holiday data from the configured PatronHubDevs address (when set); nothing personal is sent.</string>
     <string name="about_license_title">License</string>
     <string name="about_license_summary">Proprietary software. Tap to read the full license.</string>
     <string name="about_oss_title">Open-source components</string>
@@ -78,4 +78,62 @@
     <!-- Widget -->
     <string name="widget_month_label">Month calendar</string>
     <string name="widget_month_description">Mini month calendar with today and event markers.</string>
+
+    <!-- Holidays -->
+    <string name="nav_holidays">Holidays</string>
+    <string name="holidays_title">Philippine holidays</string>
+    <string name="holidays_empty_title">No holiday dataset installed</string>
+    <string name="holidays_empty_body">Holiday data comes from a signed, reviewed dataset. None is installed in this build.</string>
+    <string name="holidays_none_for_filter">No holidays match these filters.</string>
+    <string name="filter_all_areas">All areas</string>
+    <string name="filter_national">Nationwide</string>
+    <string name="category_regular">Regular holiday</string>
+    <string name="category_special_non_working">Special non-working day</string>
+    <string name="category_special_working">Special working day</string>
+    <string name="category_additional_special_non_working">Additional special non-working day</string>
+    <string name="status_official">Official</string>
+    <string name="status_pending">Pending verification</string>
+    <string name="status_corrected">Corrected</string>
+    <string name="status_cancelled">Cancelled</string>
+    <string name="scope_national">Nationwide</string>
+    <string name="scope_regional">Regional</string>
+    <string name="scope_provincial">Provincial</string>
+    <string name="scope_city">City</string>
+    <string name="scope_municipality">Municipality</string>
+    <string name="scope_barangay">Barangay</string>
+    <string name="dataset_info">Dataset %1$s</string>
+    <string name="dataset_channel_production">Reviewed release</string>
+    <string name="dataset_channel_dev">Development dataset: NOT human reviewed</string>
+    <string name="dataset_imported">Installed %1$s</string>
+    <string name="holiday_detail_title">Holiday details</string>
+    <string name="detail_date">Date</string>
+    <string name="detail_classification">Classification</string>
+    <string name="detail_coverage">Coverage</string>
+    <string name="detail_proclamation">Proclamation</string>
+    <string name="detail_proclamation_value">Proclamation No. %1$s</string>
+    <string name="detail_verification">Verification</string>
+    <string name="detail_source">Source document</string>
+    <string name="detail_issued_by">Issued by %1$s</string>
+    <string name="detail_signed">Signed %1$s</string>
+    <string name="detail_open_source">View source document</string>
+    <string name="detail_source_hash">Document SHA-256 (as retrieved): %1$s</string>
+    <string name="detail_history">Change history</string>
+    <string name="detail_history_entry">%1$s · dataset %2$s</string>
+    <string name="detail_not_found">This holiday is not in the installed dataset.</string>
+    <string name="detail_no_source">No source document is recorded.</string>
+
+    <!-- Holiday display categories / calendar -->
+    <string name="hcat_regular">Regular holiday</string>
+    <string name="hcat_special_non_working">Special non-working day</string>
+    <string name="hcat_special_working">Special working day</string>
+    <string name="hcat_eid_fitr">Eid\'l Fitr</string>
+    <string name="hcat_eid_adha">Eid\'l Adha</string>
+    <string name="hcat_local">Local holiday</string>
+    <string name="hcat_provisional">Provisional</string>
+    <string name="working_day_note">Regular working day</string>
+    <string name="not_yet_confirmed">Not yet officially confirmed</string>
+    <string name="holidays_refresh">Check for holiday updates</string>
+    <string name="holidays_last_checked">Last checked %1$s</string>
+    <string name="holidays_sync_not_configured">Online updates are not configured in this build. The bundled holidays work offline.</string>
+    <string name="holidays_sync_failed">Could not check for updates. Showing the saved holidays.</string>
 </resources>

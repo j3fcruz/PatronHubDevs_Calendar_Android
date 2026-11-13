@@ -41,6 +41,11 @@ import com.patronhubdevs.calendar.domain.calendar.MonthGrid
 import com.patronhubdevs.calendar.domain.calendar.MonthGridGenerator
 import com.patronhubdevs.calendar.domain.calendar.WeekCalculator
 import com.patronhubdevs.calendar.domain.events.Event
+import com.patronhubdevs.calendar.domain.holidays.Holiday
+import com.patronhubdevs.calendar.domain.holidays.HolidayClassifier
+import com.patronhubdevs.calendar.domain.holidays.nameFor
+import com.patronhubdevs.calendar.feature.holidays.HolidayBars
+import com.patronhubdevs.calendar.feature.holidays.HolidayChip
 import com.patronhubdevs.calendar.feature.common.DateFormatters
 import com.patronhubdevs.calendar.feature.common.eventColor
 import java.time.DayOfWeek
@@ -66,6 +71,7 @@ fun MonthPager(
     onDateSelected: (LocalDate) -> Unit,
     onVisibleMonthChanged: (YearMonth) -> Unit,
     modifier: Modifier = Modifier,
+    holidaysByDate: Map<LocalDate, List<Holiday>> = emptyMap(),
     cellHeight: Dp? = 52.dp,
     showChips: Boolean = false,
 ) {
@@ -103,6 +109,7 @@ fun MonthPager(
                 grid = grid,
                 selectedDate = selectedDate,
                 eventsByDate = eventsByDate,
+                holidaysByDate = holidaysByDate,
                 cellHeight = cellHeight,
                 showChips = showChips,
                 onDateSelected = onDateSelected,
@@ -132,6 +139,7 @@ private fun MonthPage(
     grid: MonthGrid,
     selectedDate: LocalDate,
     eventsByDate: Map<LocalDate, List<Event>>,
+    holidaysByDate: Map<LocalDate, List<Holiday>>,
     cellHeight: Dp?,
     showChips: Boolean,
     onDateSelected: (LocalDate) -> Unit,
@@ -147,6 +155,7 @@ private fun MonthPage(
                         day = day,
                         isSelected = day.date == selectedDate,
                         events = eventsByDate[day.date].orEmpty(),
+                        holidays = holidaysByDate[day.date].orEmpty(),
                         showChips = showChips,
                         onClick = { onDateSelected(day.date) },
                         modifier = Modifier.weight(1f).fillMaxSize(),
@@ -162,22 +171,29 @@ private fun DayCell(
     day: CalendarDay,
     isSelected: Boolean,
     events: List<Event>,
+    holidays: List<Holiday>,
     showChips: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val colors = MaterialTheme.colorScheme
+    val language = Locale.getDefault().language
     val locale = Locale.getDefault()
     val label = DateFormatters.fullDate(day.date, locale)
     val selectedText = stringResource(R.string.cd_selected_day, label)
     val todayText = stringResource(R.string.cd_today, label)
     val eventsText = stringResource(R.string.cd_day_with_events, label, events.size)
-    val description = when {
+    val base = when {
         isSelected -> selectedText
         day.isToday -> todayText
         events.isNotEmpty() -> eventsText
         else -> label
     }
+    // Colour is never the only cue: holiday names (and 'working day' for special working days) are announced.
+    val description = if (holidays.isEmpty()) base else base + ". " + holidays.joinToString(", ") {
+        it.nameFor(language) + if (HolidayClassifier.isNonWorking(it)) "" else " (working day)"
+    }
+    val dayOff = holidays.any(HolidayClassifier::isNonWorking)
 
     Column(
         modifier = modifier
@@ -191,6 +207,7 @@ private fun DayCell(
     ) {
         val numberColor = when {
             day.isToday -> colors.onPrimary
+            dayOff && day.isInCurrentMonth -> colors.error
             day.isInCurrentMonth -> colors.onSurface
             else -> colors.onSurfaceVariant.copy(alpha = 0.5f)
         }
@@ -207,6 +224,9 @@ private fun DayCell(
                 fontWeight = if (day.isToday || isSelected) FontWeight.Bold else FontWeight.Normal,
                 color = numberColor,
             )
+        }
+        if (holidays.isNotEmpty()) {
+            if (showChips) HolidayChip(holidays.first(), language, Modifier.padding(top = 2.dp)) else HolidayBars(holidays)
         }
         if (events.isNotEmpty()) {
             if (showChips) EventChips(events) else EventDots(events)

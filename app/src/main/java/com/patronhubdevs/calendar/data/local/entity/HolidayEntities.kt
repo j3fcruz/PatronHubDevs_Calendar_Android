@@ -40,6 +40,11 @@ data class HolidaySourceEntity(
     val url: String?,
     val publishedDate: LocalDate?,
     val retrievedAt: Instant?,
+    /** Added in schema v2: document title, date signed, SHA-256 of the retrieved document, retrieval method. */
+    val title: String?,
+    val signedDate: LocalDate?,
+    val sha256: String?,
+    val retrievalMethod: String?,
 )
 
 @Entity(
@@ -116,6 +121,11 @@ data class SyncStateEntity(
     val lastAttemptAt: Instant?,
     val lastSuccessAt: Instant?,
     val lastError: String?,
+    /** Added in schema v2: SHA-256 and release channel of the installed holiday dataset. */
+    val datasetSha256: String?,
+    val datasetChannel: String?,
+    /** Added in schema v3: when the current dataset was installed. lastSuccessAt now means 'last successful network check'. */
+    val datasetInstalledAt: Instant?,
 )
 
 @Entity(tableName = "user_preferences")

@@ -14,6 +14,8 @@ import com.patronhubdevs.calendar.feature.about.AboutScreen
 import com.patronhubdevs.calendar.feature.agenda.AgendaRoute
 import com.patronhubdevs.calendar.feature.calendar.CalendarRoute
 import com.patronhubdevs.calendar.feature.events.EventEditorRoute
+import com.patronhubdevs.calendar.feature.holidays.HolidayDetailRoute
+import com.patronhubdevs.calendar.feature.holidays.HolidaysRoute
 
 @Composable
 fun AppNavHost(navController: NavHostController = rememberNavController()) {
@@ -36,6 +38,7 @@ fun AppNavHost(navController: NavHostController = rememberNavController()) {
                 onAddEvent = { date -> navController.navigate(Routes.editor(date = date)) },
                 onOpenEvent = { id -> navController.navigate(Routes.editor(eventId = id)) },
                 onOpenAbout = { navController.navigate(Routes.ABOUT) },
+                onOpenHoliday = { id -> navController.navigate(Routes.holidayDetail(id)) },
             )
         }
         composable(TopLevelDestination.AGENDA.route) {
@@ -46,6 +49,20 @@ fun AppNavHost(navController: NavHostController = rememberNavController()) {
                 onOpenEvent = { id -> navController.navigate(Routes.editor(eventId = id)) },
                 onOpenAbout = { navController.navigate(Routes.ABOUT) },
             )
+        }
+        composable(TopLevelDestination.HOLIDAYS.route) {
+            HolidaysRoute(
+                currentRoute = currentRoute,
+                onNavigateTopLevel = ::navigateTopLevel,
+                onOpenHoliday = { id -> navController.navigate(Routes.holidayDetail(id)) },
+                onOpenAbout = { navController.navigate(Routes.ABOUT) },
+            )
+        }
+        composable(
+            route = Routes.HOLIDAY_DETAIL_PATTERN,
+            arguments = listOf(navArgument(Routes.ARG_HOLIDAY_ID) { type = NavType.StringType }),
+        ) {
+            HolidayDetailRoute(onBack = { navController.popBackStack() })
         }
         composable(Routes.ABOUT) {
             AboutScreen(onBack = { navController.popBackStack() })

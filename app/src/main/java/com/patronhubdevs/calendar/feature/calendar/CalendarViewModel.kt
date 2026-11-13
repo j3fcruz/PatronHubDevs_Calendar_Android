@@ -10,6 +10,10 @@ import com.patronhubdevs.calendar.domain.calendar.WeekCalculator
 import com.patronhubdevs.calendar.domain.events.Event
 import com.patronhubdevs.calendar.domain.events.EventDayMapper
 import com.patronhubdevs.calendar.domain.events.ObserveEventsInRangeUseCase
+import com.patronhubdevs.calendar.domain.holidays.Holiday
+import com.patronhubdevs.calendar.domain.holidays.HolidayDayMapper
+import com.patronhubdevs.calendar.domain.holidays.HolidayDisplayCategory
+import com.patronhubdevs.calendar.domain.holidays.HolidayRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -38,8 +42,13 @@ data class CalendarUiState(
     val firstDayOfWeek: DayOfWeek,
     val zone: ZoneId,
     val eventsByDate: Map<LocalDate, List<Event>>,
+    /** Official holidays, kept apart from personal events. Already filtered by [visibleHolidayCategories]. */
+    val holidaysByDate: Map<LocalDate, List<Holiday>>,
+    val visibleHolidayCategories: Set<HolidayDisplayCategory>,
+    val hasHolidayData: Boolean,
     val isLoading: Boolean,
 ) {
+    val selectedDayHolidays: List<Holiday> get() = holidaysByDate[selectedDate].orEmpty()
     val selectedDayEvents: List<Event> get() = eventsByDate[selectedDate].orEmpty()
     val weekDates: List<LocalDate> get() = WeekCalculator.datesOfWeek(selectedDate, firstDayOfWeek)
 }
@@ -48,6 +57,7 @@ data class CalendarUiState(
 @HiltViewModel
 class CalendarViewModel @Inject constructor(
     private val observeEvents: ObserveEventsInRangeUseCase,
+    private val holidayRepository: HolidayRepository,
     private val timeProvider: TimeProvider,
 ) : ViewModel() {
 
@@ -74,7 +84,11 @@ class CalendarViewModel @Inject constructor(
             observeEvents(range, zone).map { EventDayMapper.groupByDate(it, range, zone) }
         }
 
-    val uiState: StateFlow<CalendarUiState> = combine(selection, todayFlow, eventsByDate) { sel, today, events ->
+    private val holidayCategories = MutableStateFlow(HolidayDayMapper.ALL_CATEGORIES)
+
+    val uiState: StateFlow<CalendarUiState> = combine(
+        selection, todayFlow, eventsByDate, holidayRepository.observeHolidays(), holidayCategories,
+    ) { sel, today, events, holidays, categories ->
         CalendarUiState(
             mode = sel.mode,
             selectedDate = sel.selectedDate,
@@ -83,6 +97,9 @@ class CalendarViewModel @Inject constructor(
             firstDayOfWeek = firstDayOfWeek,
             zone = timeProvider.zone(),
             eventsByDate = events,
+            holidaysByDate = HolidayDayMapper.byDate(holidays, rangeFor(sel), categories),
+            visibleHolidayCategories = categories,
+            hasHolidayData = holidays.isNotEmpty(),
             isLoading = false,
         )
     }.stateIn(
@@ -96,6 +113,9 @@ class CalendarViewModel @Inject constructor(
             firstDayOfWeek = firstDayOfWeek,
             zone = timeProvider.zone(),
             eventsByDate = emptyMap(),
+            holidaysByDate = emptyMap(),
+            visibleHolidayCategories = HolidayDayMapper.ALL_CATEGORIES,
+            hasHolidayData = false,
             isLoading = true,
         ),
     )
@@ -131,6 +151,10 @@ class CalendarViewModel @Inject constructor(
             }
             sel.copy(visibleMonth = m, selectedDate = newSelected)
         }
+    }
+
+    fun onHolidayCategoryToggled(category: HolidayDisplayCategory) = holidayCategories.update {
+        if (category in it) it - category else it + category
     }
 
     fun onPrevious() = step(-1)

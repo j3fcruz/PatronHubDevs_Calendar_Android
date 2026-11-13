@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Phase 1-2 needs no permissions: everything is local. -->
+    <!-- Only used to download the signed holiday dataset from the configured HTTPS endpoint. No personal data is sent. -->
+    <uses-permission android:name="android.permission.INTERNET" />
 
     <application
         android:name=".PatronHubApp"

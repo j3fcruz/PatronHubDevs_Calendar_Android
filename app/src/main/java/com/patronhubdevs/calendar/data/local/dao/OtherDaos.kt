@@ -2,7 +2,6 @@ package com.patronhubdevs.calendar.data.local.dao
 
 import androidx.room.Dao
 import androidx.room.Insert
-import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Upsert
 import com.patronhubdevs.calendar.data.local.entity.CalendarEntity
@@ -85,43 +84,53 @@ interface NoteDao {
     suspend fun deleteById(id: String)
 }
 
+/** Projection used to rebuild history keys without loading whole rows. */
+data class HistoryRow(val holidayId: String, val changeType: String, val newJson: String?)
+
 @Dao
 interface HolidayDao {
-    @Query("SELECT * FROM holidays WHERE date >= :first AND date <= :last ORDER BY date, officialName")
-    fun observeBetween(first: LocalDate, last: LocalDate): Flow<List<HolidayEntity>>
+    @Query("SELECT * FROM holidays")
+    fun observeAllHolidays(): Flow<List<HolidayEntity>>
+
+    @Query("SELECT * FROM holidays")
+    suspend fun getAllHolidays(): List<HolidayEntity>
 
     @Query("SELECT * FROM geographic_areas ORDER BY scope, name")
     fun observeAreas(): Flow<List<GeographicAreaEntity>>
 
-    @Query("SELECT * FROM holiday_areas WHERE holidayId = :holidayId")
-    suspend fun getAreasForHoliday(holidayId: String): List<HolidayAreaEntity>
+    @Query("SELECT * FROM holiday_areas")
+    fun observeAllHolidayAreas(): Flow<List<HolidayAreaEntity>>
 
-    @Query("SELECT * FROM holiday_sources WHERE id = :id")
-    suspend fun getSource(id: String): HolidaySourceEntity?
+    @Query("SELECT * FROM holiday_sources")
+    fun observeAllSources(): Flow<List<HolidaySourceEntity>>
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertSources(sources: List<HolidaySourceEntity>)
+    @Query("SELECT * FROM holiday_change_history WHERE holidayId = :holidayId ORDER BY changedAt DESC, id DESC")
+    fun observeHistory(holidayId: String): Flow<List<HolidayChangeHistoryEntity>>
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertAreas(areas: List<GeographicAreaEntity>)
+    @Query("SELECT holidayId, changeType, newJson FROM holiday_change_history")
+    suspend fun getHistoryRows(): List<HistoryRow>
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertHolidays(holidays: List<HolidayEntity>)
+    // @Upsert (not REPLACE): REPLACE deletes the row first and would null out holidays.sourceId via ON DELETE SET_NULL.
+    @Upsert suspend fun upsertSources(sources: List<HolidaySourceEntity>)
+    @Upsert suspend fun upsertAreas(areas: List<GeographicAreaEntity>)
+    @Upsert suspend fun upsertHolidays(holidays: List<HolidayEntity>)
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertHolidayAreas(links: List<HolidayAreaEntity>)
+    @Query("DELETE FROM holiday_areas WHERE holidayId = :holidayId")
+    suspend fun deleteAreaLinks(holidayId: String)
 
-    @Insert
-    suspend fun insertHistory(entry: HolidayChangeHistoryEntity)
+    @Insert suspend fun insertAreaLinks(links: List<HolidayAreaEntity>)
 
-    @Query("SELECT * FROM holiday_change_history WHERE holidayId = :holidayId ORDER BY changedAt DESC")
-    suspend fun historyFor(holidayId: String): List<HolidayChangeHistoryEntity>
+    /** Append-only: there is intentionally no update or delete for history. */
+    @Insert suspend fun insertHistory(entries: List<HolidayChangeHistoryEntity>)
 }
 
 @Dao
 interface SyncStateDao {
     @Query("SELECT * FROM sync_state WHERE feedId = :feedId")
     suspend fun get(feedId: String): SyncStateEntity?
+
+    @Query("SELECT * FROM sync_state WHERE feedId = :feedId")
+    fun observe(feedId: String): Flow<SyncStateEntity?>
 
     @Upsert
     suspend fun upsert(state: SyncStateEntity)
