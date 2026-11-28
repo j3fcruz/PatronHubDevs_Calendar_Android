@@ -1,4 +1,7 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import java.io.File
+import java.time.Instant
+import java.time.temporal.ChronoUnit
 
 plugins {
     alias(libs.plugins.android.application)
@@ -9,6 +12,12 @@ plugins {
     alias(libs.plugins.room)
 }
 
+// One UTC build timestamp, shared by the release BuildConfig (About screen) and the release integrity manifest.
+// Override for reproducible runs: -PbuildTimestampUtc=2026-11-26T08:00:00Z
+val buildTimestampUtc: String = providers.gradleProperty("buildTimestampUtc")
+    .orElse(Instant.now().truncatedTo(ChronoUnit.SECONDS).toString())
+    .get()
+
 android {
     namespace = "com.patronhubdevs.calendar"
     compileSdk = 35
@@ -17,18 +26,40 @@ android {
         applicationId = "com.patronhubdevs.calendar"
         minSdk = 26
         targetSdk = 35
-        versionCode = 4
-        versionName = "0.5.0"
+        versionCode = 8
+        versionName = "0.5.4"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         // Base URL (https) of the hosted, signed holiday dataset, e.g. -PholidayDatasetBaseUrl=https://example.com/ph-holidays
         // Empty (default) = background sync disabled; the bundled dataset still works offline. Never put API keys here.
         val holidayBaseUrl = (project.findProperty("holidayDatasetBaseUrl") as String?)?.trim().orEmpty()
         buildConfigField("String", "HOLIDAY_DATASET_BASE_URL", "\"$holidayBaseUrl\"")
+
+        // Set only for release builds (below); empty means "not an official release build".
+        buildConfigField("String", "BUILD_TIMESTAMP_UTC", "\"\"")
+
+        // Room version, generated from the version catalog so the About screen never shows a hand-typed value.
+        buildConfigField("String", "ROOM_VERSION", "\"${libs.versions.room.get()}\"")
+    }
+
+    // Release signing is read from the environment so no key or password is ever stored in the repository.
+    // Without PH_KEYSTORE_FILE the release APK stays unsigned (and no integrity manifest can be made for it).
+    signingConfigs {
+        val keystorePath = System.getenv("PH_KEYSTORE_FILE")
+        if (!keystorePath.isNullOrBlank()) {
+            create("release") {
+                storeFile = file(keystorePath)
+                storePassword = System.getenv("PH_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("PH_KEY_ALIAS")
+                keyPassword = System.getenv("PH_KEY_PASSWORD")
+            }
+        }
     }
 
     buildTypes {
         release {
+            signingConfigs.findByName("release")?.let { signingConfig = it }
+            buildConfigField("String", "BUILD_TIMESTAMP_UTC", "\"$buildTimestampUtc\"")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
@@ -110,4 +141,61 @@ dependencies {
     androidTestImplementation(libs.androidx.room.testing)
     androidTestImplementation(libs.androidx.work.testing)
     androidTestImplementation(libs.kotlinx.coroutines.test)
+}
+
+// ---- PatronHubDevs release integrity: manifest for the FINAL SIGNED release APK ------------------------------
+// Signed by Gradle (PH_KEYSTORE_* environment variables) or by your own signing script afterwards:
+//   ./gradlew releaseIntegrityManifest                          (Windows: .\\gradlew.bat releaseIntegrityManifest)
+//   ./gradlew releaseIntegrityManifest -PreleaseApk=C:\\path\\to\\signed.apk
+// Without -PreleaseApk the single *.apk in outputs/apk/release whose name does not end in "-unsigned.apk" is used.
+// Output: app/build/release-integrity/<apk>.manifest.json and <apk>.sha256. Needs Python 3 (-PpythonCmd=py to override).
+// Pass the same -PbuildTimestampUtc to assembleRelease and to this task so the app and the manifest agree.
+// Verify with tools/release_integrity/verify_apk.py. See tools/release_integrity/README.md.
+val integrityAppVersionName: String = android.defaultConfig.versionName.orEmpty()
+val integrityAppVersionCode: Int = android.defaultConfig.versionCode ?: 0
+val integrityAppId: String = android.defaultConfig.applicationId.orEmpty()
+val integrityPython: String = providers.gradleProperty("pythonCmd")
+    .orElse(if (System.getProperty("os.name").startsWith("Windows")) "python" else "python3").get()
+val integrityTool: String = rootProject.file("tools/release_integrity/make_manifest.py").absolutePath
+val integrityApkDir: File = layout.buildDirectory.dir("outputs/apk/release").get().asFile
+val integrityOutDir: File = layout.buildDirectory.dir("release-integrity").get().asFile
+val integrityExplicitApk: String? = providers.gradleProperty("releaseApk").orNull
+
+tasks.register<Exec>("releaseIntegrityManifest") {
+    group = "release"
+    description = "Writes the SHA-256 integrity manifest of the signed release APK."
+    // Plain local copies: the action below must not capture the build script object (configuration cache).
+    val python = integrityPython
+    val tool = integrityTool
+    val apkDir = integrityApkDir
+    val outDir = integrityOutDir
+    val explicitApk = integrityExplicitApk
+    val appId = integrityAppId
+    val versionName = integrityAppVersionName
+    val versionCode = integrityAppVersionCode.toString()
+    val timestamp = buildTimestampUtc
+    if (explicitApk == null) dependsOn("assembleRelease")
+    doFirst {
+        val apk: File = if (explicitApk != null) {
+            File(explicitApk).also { check(it.isFile) { "releaseApk does not exist: $it" } }
+        } else {
+            val candidates = apkDir.listFiles { f -> f.extension == "apk" && !f.name.endsWith("-unsigned.apk") }.orEmpty()
+            check(candidates.size == 1) {
+                "Expected exactly one signed release APK in $apkDir but found ${candidates.size}. " +
+                    "Sign the release APK (PH_KEYSTORE_* variables or your signing script) or pass -PreleaseApk=<path>."
+            }
+            candidates.single()
+        }
+        commandLine(
+            python, tool,
+            "--apk", apk.absolutePath,
+            "--out-dir", outDir.absolutePath,
+            "--app-name", "Calendar",
+            "--package", appId,
+            "--version-name", versionName,
+            "--version-code", versionCode,
+            "--build-timestamp", timestamp,
+            "--channel", "release",
+        )
+    }
 }

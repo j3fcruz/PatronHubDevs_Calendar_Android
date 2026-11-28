@@ -47,12 +47,12 @@ fun AgendaRoute(
     onNavigateTopLevel: (TopLevelDestination) -> Unit,
     onAddEvent: (LocalDate) -> Unit,
     onOpenEvent: (String) -> Unit,
-    onOpenAbout: () -> Unit,
+    onOpenSettings: () -> Unit,
     viewModel: AgendaViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.refreshToday() }
-    AgendaScreen(state, currentRoute, onNavigateTopLevel, viewModel::loadMore, onAddEvent, onOpenEvent, onOpenAbout)
+    AgendaScreen(state, currentRoute, onNavigateTopLevel, viewModel::loadMore, onAddEvent, onOpenEvent, onOpenSettings)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -64,7 +64,7 @@ fun AgendaScreen(
     onLoadMore: () -> Unit,
     onAddEvent: (LocalDate) -> Unit,
     onOpenEvent: (String) -> Unit,
-    onOpenAbout: () -> Unit,
+    onOpenSettings: () -> Unit,
 ) {
     val locale = remember(LocalConfiguration.current) { Locale.getDefault() }
     MainScaffold(
@@ -73,7 +73,7 @@ fun AgendaScreen(
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.nav_agenda)) },
-                actions = { AppOverflowMenu(onOpenAbout) },
+                actions = { AppOverflowMenu(onOpenSettings) },
             )
         },
         floatingActionButton = {

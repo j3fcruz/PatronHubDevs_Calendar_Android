@@ -80,7 +80,7 @@ class HolidayStartup @Inject constructor(
     }
 
     suspend fun reschedule() {
-        val holidays = repository.observeHolidays().first()
+        val holidays = repository.observeSignedHolidays().first() // signed data only: generated holidays must not hide a missing proclamation
         val lastSuccess = store.load().lastSuccessAt
         val coverageTo = holidays.maxOfOrNull { it.date }?.let { LocalDate.of(it.year, 12, 31) }
         scheduler.apply(

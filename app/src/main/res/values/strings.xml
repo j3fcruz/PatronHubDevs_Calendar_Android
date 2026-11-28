@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="app_name">PatronHubDevs Calendar</string>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- Filipino (values-fil) is a deliberate partial draft: untranslated strings fall back to English.
+         Remove the tools:ignore above once the Filipino file is complete and reviewed. -->
+    <string name="app_name" translatable="false">Calendar</string>
 
     <!-- Navigation -->
     <string name="nav_calendar">Calendar</string>
@@ -55,19 +57,70 @@
     <string name="error_description_too_long">Description is too long (max %1$d characters).</string>
     <string name="error_location_too_long">Location is too long (max %1$d characters).</string>
 
-    <!-- Menu / About -->
+    <!-- Menu / Settings / About -->
     <string name="menu_more">More options</string>
-    <string name="menu_about">About</string>
+    <string name="menu_settings">Settings</string>
     <string name="back">Back</string>
+    <string name="settings_title">Settings</string>
+    <string name="settings_about_summary">Version %1$s (build %2$d)</string>
     <string name="about_title">About</string>
     <string name="about_version">Version %1$s (build %2$d)</string>
-    <string name="about_publisher_label">Published by</string>
-    <string name="about_publisher" translatable="false">PatronHubDevs IT Services</string>
-    <string name="about_website_label">Website</string>
-    <string name="about_website_display" translatable="false">www.patronhubdevs.com</string>
-    <string name="about_website_url" translatable="false">https://www.patronhubdevs.com</string>
+    <string name="about_section_app">Application</string>
+    <string name="about_label_name">Application name</string>
+    <string name="about_label_version">Version name</string>
+    <string name="about_label_build">Build number</string>
+    <string name="about_label_publisher">Publisher</string>
+    <string name="about_label_package">Package name</string>
+    <string name="about_label_build_type">Build type</string>
+    <string name="about_section_device">Device</string>
+    <string name="about_label_android">Android version</string>
+    <string name="about_section_technology">Technology</string>
+    <string name="about_label_room">Room database</string>
+    <string name="about_label_sqlite">SQLite (system)</string>
+    <string name="about_whats_new_title">What\'s New in %1$s</string>
+    <string name="about_whats_new_unavailable">Release notes are not available for this version.</string>
+    <string name="about_changes_new">New features</string>
+    <string name="about_changes_improvements">Improvements</string>
+    <string name="about_changes_fixes">Bug fixes</string>
+    <string name="about_changes_performance">Performance</string>
+    <string name="about_changes_security">Security</string>
+    <string name="about_product_website_label">Official Product Website</string>
+    <string name="about_publisher_website_label">Official Website</string>
     <string name="about_no_browser">No browser app found.</string>
-    <string name="about_copyright" translatable="false">© 2026 PatronHubDevs IT Services. All rights reserved.</string>
+    <string name="integrity_title">PatronHubDevs Release Integrity</string>
+    <string name="integrity_release_date">Release date (UTC)</string>
+    <string name="integrity_not_release_build">Not an official release build</string>
+    <string name="integrity_apk_sha256">APK SHA-256</string>
+    <string name="integrity_cert_sha256">Signing certificate SHA-256</string>
+    <string name="integrity_calculating">Calculating…</string>
+    <string name="integrity_unavailable">Unavailable on this device</string>
+    <string name="integrity_status_label">Verification status</string>
+    <string name="integrity_status_unverified">Not verified by this app. These values are read from this device. Compare them with the official PatronHubDevs release manifest.</string>
+    <string name="integrity_status_debug">Debug build: not an official PatronHubDevs release, so there is nothing to verify.</string>
+    <string name="integrity_split_note">This app is installed as split APKs, so the hash covers the base APK only and will not match a single published APK.</string>
+    <string name="integrity_copy_sha256">Copy SHA-256</string>
+    <string name="integrity_copy_fingerprint">Copy fingerprint</string>
+    <string name="integrity_copied">Copied</string>
+    <string name="integrity_select_manifest">Select release manifest (.json)</string>
+    <string name="integrity_manifest_matches">Matches the selected manifest</string>
+    <string name="integrity_manifest_matches_note">The APK hash, signing certificate, package and version on this device agree with that file. This is only as trustworthy as the manifest and this device: get the manifest from an official PatronHubDevs channel, and verify the APK file on a computer for a real check.</string>
+    <string name="integrity_manifest_mismatch">Does NOT match the selected manifest</string>
+    <string name="integrity_manifest_invalid">Not a usable release manifest</string>
+    <string name="integrity_problem_publisher">The publisher is different.</string>
+    <string name="integrity_problem_package">The package ID is different: the manifest is for another app.</string>
+    <string name="integrity_problem_version">The version name or build number is different.</string>
+    <string name="integrity_problem_apk_hash">The APK SHA-256 is different. This app is not the file described by the manifest.</string>
+    <string name="integrity_problem_certificate">The signing certificate is different from the one in the manifest.</string>
+    <string name="integrity_problem_apk_unreadable">The APK hash could not be read on this device.</string>
+    <string name="integrity_problem_cert_unreadable">The signing certificate could not be read on this device.</string>
+    <string name="integrity_invalid_too_large">The file is too large to be a release manifest.</string>
+    <string name="integrity_invalid_not_json">The file is not a JSON object.</string>
+    <string name="integrity_invalid_missing">Required fields are missing.</string>
+    <string name="integrity_invalid_hash">A hash is not a 64-digit lowercase SHA-256 value.</string>
+    <string name="integrity_invalid_unreadable">The file could not be read.</string>
+    <string name="integrity_view_info">Release information</string>
+    <string name="integrity_how_to_verify">How to verify</string>
+    <string name="integrity_how_body">1. Get the release manifest (a .manifest.json file) from an official PatronHubDevs channel. Do not trust a manifest that came from the same untrusted place as the APK.\n\n2. Compare the APK SHA-256 and the signing certificate SHA-256 shown here with apkSha256 and signingCertificateSha256 in the manifest.\n\n3. For a complete check on a computer, run tools/release_integrity/verify_apk.py with the manifest and the APK file. It recomputes the hash and, with the Android SDK\'s apksigner installed, validates the signature.\n\nImportant: an app can only report its own hash. A tampered app could display anything, so only checking the APK file itself on a computer counts as verification.\n\nThe hash is of the installed base APK. It matches the published APK only if you installed that exact file.</string>
     <string name="about_privacy_title">Privacy</string>
     <string name="about_privacy_body">Your events, tasks and notes stay on this device. There is no account, advertising or analytics. The only network use is downloading signed holiday data from the configured PatronHubDevs address (when set); nothing personal is sent.</string>
     <string name="about_license_title">License</string>
@@ -120,6 +173,8 @@
     <string name="detail_history">Change history</string>
     <string name="detail_history_entry">%1$s · dataset %2$s</string>
     <string name="detail_not_found">This holiday is not in the installed dataset.</string>
+    <string name="detail_legal_basis">Legal basis</string>
+    <string name="detail_statutory_note">Provisional: this date is calculated from the law that fixes this holiday, not from this year\'s proclamation, so the government can still move it. It is replaced automatically when the signed holiday data for the year includes it.</string>
     <string name="detail_no_source">No source document is recorded.</string>
 
     <!-- Holiday display categories / calendar -->

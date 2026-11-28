@@ -1,4 +1,4 @@
-# PatronHubDevs Calendar
+# Calendar
 
 Offline-first native Android calendar. Kotlin, Jetpack Compose, Material 3, MVVM + Clean Architecture, Hilt, Room.
 Package `com.patronhubdevs.calendar` · min SDK 26 · default timezone `Asia/Manila` · no account, ads, analytics or permissions.
@@ -28,8 +28,17 @@ Database is now schema v2 (migration 1->2 adds nullable columns only).
 * **Network use:** the app now declares INTERNET to download signed holiday data; no personal data is sent.
 * Filipino (`values-fil`) covers navigation and holiday labels (draft wording; have a native speaker review). Filipino holiday names appear only when the dataset carries a verified one.
 
+## Release integrity and wrapper hardening
+`gradle/wrapper/gradle-wrapper.properties` pins `distributionSha256Sum` for gradle-8.11.1-bin.zip (value from gradle.org/release-checksums). Release signing comes from `PH_KEYSTORE_*` environment variables; `./gradlew releaseIntegrityManifest` writes the SHA-256 manifest of the signed APK and `tools/release_integrity/verify_apk.py` checks an APK against it. About shows the installed APK and certificate hashes, labelled as not verified by the app. See `tools/release_integrity/README.md`.
+
+## Law-fixed holidays for every year
+`domain/holidays/StatutoryHolidays.kt` generates the Philippine holidays that are fixed by law (New Year's Day, Maundy Thursday and Good Friday from the date of Easter, Araw ng Kagitingan, Labor Day, Independence Day, Ninoy Aquino Day, National Heroes Day = last Monday of August, All Saints' Day, Bonifacio Day, Dec 8, Christmas Day, Rizal Day, Dec 31) from last year to five years ahead. They are provisional (status pending, "Provisional" chip, "Legal basis" instead of a proclamation, no source) and the signed dataset always wins: a nationwide signed record with the same date or name suppresses the generated one, cancelled or not. Eid'l Fitr, Eid'l Adha, Chinese New Year, Black Saturday, All Souls' Day, Christmas Eve and special working days are never generated because only a proclamation fixes them. Sync scheduling reads `observeSignedHolidays()` so generated rows never hide a missing yearly proclamation. The government can still move a law-fixed date by proclamation; the signed annual release in `holiday-tools` stays the source of truth.
+
 ## About screen
-Top-bar menu (Calendar, Agenda) -> About: app name, version/build (from `BuildConfig`), publisher PatronHubDevs IT Services, website link, privacy summary, license, open-source notices. Edit text in `res/values/strings.xml`. The in-app license text is `res/raw/license.txt`; keep it identical to the root `LICENSE`. Update the privacy line when network sync is added.
+Top-bar menu (Calendar, Agenda, Holidays) -> Settings -> About, following the PatronHubDevs Android About standard v1.1. Sections: application (name, version, build, publisher, package ID, build type), device (Android version), technology (Room version generated from the version catalog, SQLite version read from the device; no LibVLC because the app does not use it), What's New, Official Website (https://patronhubdevs.com), privacy, license, open-source notices, and the copyright line with the current year read at runtime. All values come from `BuildConfig`, Android APIs or `feature/about/AboutInfo.kt`; the About screen needs no network.
+* **Release notes:** add an entry to `feature/about/Changelog.kt` for every new `versionName`. Only the installed version's notes are shown; a unit test fails if the current version has none.
+* **Product website:** none is assigned to this app yet, so the "Official Product Website" entry is hidden. Set `PatronHubIdentity.PRODUCT_WEBSITE_URL` (https) once one is assigned and verified.
+* In-app license text is `res/raw/license.txt`; keep it identical to the root `LICENSE`. Update the privacy line when network use changes.
 
 ## License
 Proprietary, all rights reserved (see `LICENSE`). Third-party components: `THIRD_PARTY_NOTICES.md`.

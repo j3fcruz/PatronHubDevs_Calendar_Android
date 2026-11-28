@@ -15,19 +15,19 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import com.patronhubdevs.calendar.R
 
-/** Top-bar overflow shared by the top-level screens. Settings will be added here later. */
+/** Top-bar overflow shared by the top-level screens. Opens Settings (which contains About). */
 @Composable
-fun AppOverflowMenu(onOpenAbout: () -> Unit) {
+fun AppOverflowMenu(onOpenSettings: () -> Unit) {
     var expanded by rememberSaveable { mutableStateOf(false) }
     IconButton(onClick = { expanded = true }) {
         Icon(Icons.Filled.MoreVert, contentDescription = stringResource(R.string.menu_more))
     }
     DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
         DropdownMenuItem(
-            text = { Text(stringResource(R.string.menu_about)) },
+            text = { Text(stringResource(R.string.menu_settings)) },
             onClick = {
                 expanded = false
-                onOpenAbout()
+                onOpenSettings()
             },
         )
     }

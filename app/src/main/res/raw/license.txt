@@ -1,4 +1,4 @@
-PatronHubDevs Calendar
+Calendar
 Copyright (c) 2026 PatronHubDevs IT Services. All rights reserved.
 
 1. Ownership. This software, including its source code, design, text and

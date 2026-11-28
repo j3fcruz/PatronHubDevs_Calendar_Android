@@ -79,14 +79,21 @@ fun HolidayDetailScreen(state: HolidayDetailUiState, onBack: () -> Unit) {
             Field(stringResource(R.string.detail_date), DateFormatters.fullDate(h.date, locale))
             Field(stringResource(R.string.detail_classification), stringResource(h.category.labelRes()))
             Field(stringResource(R.string.detail_coverage), coverage(h))
-            Field(stringResource(R.string.detail_proclamation), stringResource(R.string.detail_proclamation_value, h.proclamationNumber))
+            if (h.statutoryBasis != null) {
+                Field(stringResource(R.string.detail_legal_basis), h.statutoryBasis)
+            } else {
+                Field(stringResource(R.string.detail_proclamation), stringResource(R.string.detail_proclamation_value, h.proclamationNumber))
+            }
             Field(stringResource(R.string.detail_verification), stringResource(h.status.labelRes()))
             HorizontalDivider()
 
             Text(stringResource(R.string.detail_source), style = MaterialTheme.typography.titleMedium)
             val s = h.source
             if (s == null) {
-                Text(stringResource(R.string.detail_no_source), style = MaterialTheme.typography.bodyMedium)
+                Text(
+                    stringResource(if (h.statutoryBasis != null) R.string.detail_statutory_note else R.string.detail_no_source),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
             } else {
                 Text(s.title ?: s.documentId.orEmpty(), style = MaterialTheme.typography.bodyLarge)
                 Text(stringResource(R.string.detail_issued_by, s.issuingAuthority), style = MaterialTheme.typography.bodyMedium)

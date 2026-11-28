@@ -56,12 +56,12 @@ fun HolidaysRoute(
     currentRoute: String?,
     onNavigateTopLevel: (TopLevelDestination) -> Unit,
     onOpenHoliday: (String) -> Unit,
-    onOpenAbout: () -> Unit,
+    onOpenSettings: () -> Unit,
     viewModel: HolidaysViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     HolidaysScreen(
-        state, currentRoute, onNavigateTopLevel, onOpenHoliday, onOpenAbout,
+        state, currentRoute, onNavigateTopLevel, onOpenHoliday, onOpenSettings,
         viewModel::onYearSelected, viewModel::onCategoryToggled, viewModel::onAreaSelected, viewModel::onRefresh,
     )
 }
@@ -73,7 +73,7 @@ fun HolidaysScreen(
     currentRoute: String?,
     onNavigateTopLevel: (TopLevelDestination) -> Unit,
     onOpenHoliday: (String) -> Unit,
-    onOpenAbout: () -> Unit,
+    onOpenSettings: () -> Unit,
     onYearSelected: (Int) -> Unit,
     onCategoryToggled: (HolidayDisplayCategory) -> Unit,
     onAreaSelected: (String?) -> Unit,
@@ -90,7 +90,7 @@ fun HolidaysScreen(
                     if (state.syncConfigured) {
                         IconButton(onClick = onRefresh) { Icon(Icons.Filled.Refresh, stringResource(R.string.holidays_refresh)) }
                     }
-                    AppOverflowMenu(onOpenAbout)
+                    AppOverflowMenu(onOpenSettings)
                 },
             )
         },

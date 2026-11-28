@@ -61,7 +61,7 @@ fun CalendarRoute(
     onNavigateTopLevel: (TopLevelDestination) -> Unit,
     onAddEvent: (LocalDate) -> Unit,
     onOpenEvent: (String) -> Unit,
-    onOpenAbout: () -> Unit,
+    onOpenSettings: () -> Unit,
     onOpenHoliday: (String) -> Unit,
     viewModel: CalendarViewModel = hiltViewModel(),
 ) {
@@ -80,7 +80,7 @@ fun CalendarRoute(
         onToday = viewModel::onToday,
         onAddEvent = onAddEvent,
         onOpenEvent = onOpenEvent,
-        onOpenAbout = onOpenAbout,
+        onOpenSettings = onOpenSettings,
         onOpenHoliday = onOpenHoliday,
         onHolidayCategoryToggled = viewModel::onHolidayCategoryToggled,
     )
@@ -100,7 +100,7 @@ fun CalendarScreen(
     onToday: () -> Unit,
     onAddEvent: (LocalDate) -> Unit,
     onOpenEvent: (String) -> Unit,
-    onOpenAbout: () -> Unit,
+    onOpenSettings: () -> Unit,
     onOpenHoliday: (String) -> Unit,
     onHolidayCategoryToggled: (HolidayDisplayCategory) -> Unit,
 ) {
@@ -127,7 +127,7 @@ fun CalendarScreen(
                     IconButton(onClick = onNext) {
                         Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, stringResource(R.string.next))
                     }
-                    AppOverflowMenu(onOpenAbout)
+                    AppOverflowMenu(onOpenSettings)
                 },
             )
         },

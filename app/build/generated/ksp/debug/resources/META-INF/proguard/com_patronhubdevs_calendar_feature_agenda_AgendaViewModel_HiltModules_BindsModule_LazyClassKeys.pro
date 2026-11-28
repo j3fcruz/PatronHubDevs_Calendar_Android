@@ -1,1 +1,0 @@
--keep,allowobfuscation,allowshrinking class com.patronhubdevs.calendar.feature.agenda.AgendaViewModel

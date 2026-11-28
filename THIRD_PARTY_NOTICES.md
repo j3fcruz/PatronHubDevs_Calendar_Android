@@ -1,6 +1,6 @@
 # Third-party notices
 
-PatronHubDevs Calendar uses these open-source components. Each is licensed under the
+Calendar uses these open-source components. Each is licensed under the
 Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0).
 
 | Component | Used for |

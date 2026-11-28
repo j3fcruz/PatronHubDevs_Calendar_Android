@@ -25,7 +25,11 @@ data class HolidayDatasetInfo(
 
 /** Read side of the holiday data: holidays with their sources, change history and dataset info. */
 interface HolidayRepository {
+    /** Signed holidays plus provisional law-fixed holidays for years the signed data does not cover. For display. */
     fun observeHolidays(): Flow<List<Holiday>>
+
+    /** Signed dataset records only. Sync scheduling must use this, never the generated provisional holidays. */
+    fun observeSignedHolidays(): Flow<List<Holiday>> = observeHolidays()
     fun observeHoliday(id: String): Flow<Holiday?>
     fun observeHistory(id: String): Flow<List<HolidayChange>>
     fun observeAreas(): Flow<List<HolidayArea>>

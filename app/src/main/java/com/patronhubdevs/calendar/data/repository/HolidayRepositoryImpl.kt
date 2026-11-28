@@ -1,5 +1,6 @@
 package com.patronhubdevs.calendar.data.repository
 
+import com.patronhubdevs.calendar.core.datetime.TimeProvider
 import com.patronhubdevs.calendar.data.holidays.HolidayImporter
 import com.patronhubdevs.calendar.data.local.dao.HolidayDao
 import com.patronhubdevs.calendar.data.local.dao.SyncStateDao
@@ -9,6 +10,7 @@ import com.patronhubdevs.calendar.domain.holidays.HolidayChange
 import com.patronhubdevs.calendar.domain.holidays.HolidayDatasetInfo
 import com.patronhubdevs.calendar.domain.holidays.HolidayRepository
 import com.patronhubdevs.calendar.domain.holidays.HolidaySource
+import com.patronhubdevs.calendar.domain.holidays.StatutoryHolidays
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
@@ -20,9 +22,15 @@ import javax.inject.Singleton
 class HolidayRepositoryImpl @Inject constructor(
     private val dao: HolidayDao,
     private val syncDao: SyncStateDao,
+    private val timeProvider: TimeProvider,
 ) : HolidayRepository {
 
-    override fun observeHolidays(): Flow<List<Holiday>> = combine(
+    override fun observeHolidays(): Flow<List<Holiday>> = observeSignedHolidays().map { signed ->
+        val year = timeProvider.today().year
+        signed + StatutoryHolidays.supplement(signed, (year - 1)..(year + STATUTORY_YEARS_AHEAD))
+    }
+
+    override fun observeSignedHolidays(): Flow<List<Holiday>> = combine(
         dao.observeAllHolidays(), dao.observeAllSources(), dao.observeAreas(), dao.observeAllHolidayAreas(),
     ) { holidays, sources, areas, links ->
         val sourceById = sources.associateBy { it.id }
@@ -44,6 +52,11 @@ class HolidayRepositoryImpl @Inject constructor(
                 },
             )
         }
+    }
+
+    private companion object {
+        /** Law-fixed holidays are generated from last year up to this many years ahead of today. */
+        const val STATUTORY_YEARS_AHEAD = 5
     }
 
     override fun observeHoliday(id: String): Flow<Holiday?> = observeHolidays().map { list -> list.firstOrNull { it.id == id } }

@@ -21,6 +21,7 @@ enum class TopLevelDestination(
 }
 
 object Routes {
+    const val SETTINGS = "settings"
     const val ABOUT = "about"
     const val ARG_HOLIDAY_ID = "holidayId"
     const val HOLIDAY_DETAIL_PATTERN = "holiday/{$ARG_HOLIDAY_ID}"

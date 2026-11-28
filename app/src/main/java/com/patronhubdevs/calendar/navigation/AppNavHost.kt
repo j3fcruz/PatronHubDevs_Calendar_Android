@@ -16,6 +16,7 @@ import com.patronhubdevs.calendar.feature.calendar.CalendarRoute
 import com.patronhubdevs.calendar.feature.events.EventEditorRoute
 import com.patronhubdevs.calendar.feature.holidays.HolidayDetailRoute
 import com.patronhubdevs.calendar.feature.holidays.HolidaysRoute
+import com.patronhubdevs.calendar.feature.settings.SettingsScreen
 
 @Composable
 fun AppNavHost(navController: NavHostController = rememberNavController()) {
@@ -37,7 +38,7 @@ fun AppNavHost(navController: NavHostController = rememberNavController()) {
                 onNavigateTopLevel = ::navigateTopLevel,
                 onAddEvent = { date -> navController.navigate(Routes.editor(date = date)) },
                 onOpenEvent = { id -> navController.navigate(Routes.editor(eventId = id)) },
-                onOpenAbout = { navController.navigate(Routes.ABOUT) },
+                onOpenSettings = { navController.navigate(Routes.SETTINGS) },
                 onOpenHoliday = { id -> navController.navigate(Routes.holidayDetail(id)) },
             )
         }
@@ -47,7 +48,7 @@ fun AppNavHost(navController: NavHostController = rememberNavController()) {
                 onNavigateTopLevel = ::navigateTopLevel,
                 onAddEvent = { date -> navController.navigate(Routes.editor(date = date)) },
                 onOpenEvent = { id -> navController.navigate(Routes.editor(eventId = id)) },
-                onOpenAbout = { navController.navigate(Routes.ABOUT) },
+                onOpenSettings = { navController.navigate(Routes.SETTINGS) },
             )
         }
         composable(TopLevelDestination.HOLIDAYS.route) {
@@ -55,7 +56,7 @@ fun AppNavHost(navController: NavHostController = rememberNavController()) {
                 currentRoute = currentRoute,
                 onNavigateTopLevel = ::navigateTopLevel,
                 onOpenHoliday = { id -> navController.navigate(Routes.holidayDetail(id)) },
-                onOpenAbout = { navController.navigate(Routes.ABOUT) },
+                onOpenSettings = { navController.navigate(Routes.SETTINGS) },
             )
         }
         composable(
@@ -63,6 +64,12 @@ fun AppNavHost(navController: NavHostController = rememberNavController()) {
             arguments = listOf(navArgument(Routes.ARG_HOLIDAY_ID) { type = NavType.StringType }),
         ) {
             HolidayDetailRoute(onBack = { navController.popBackStack() })
+        }
+        composable(Routes.SETTINGS) {
+            SettingsScreen(
+                onBack = { navController.popBackStack() },
+                onOpenAbout = { navController.navigate(Routes.ABOUT) },
+            )
         }
         composable(Routes.ABOUT) {
             AboutScreen(onBack = { navController.popBackStack() })
